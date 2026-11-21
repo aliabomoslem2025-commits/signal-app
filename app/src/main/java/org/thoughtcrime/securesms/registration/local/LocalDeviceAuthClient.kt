@@ -125,7 +125,7 @@ class LocalDeviceAuthClient(context: Context) {
       // bundled LAN CA is trusted. Do not disable certificate validation.
       val trustStore = LocalServerTrustStore(app)
       val store = KeyStore.getInstance("PKCS12")
-      trustStore.keyStoreInputStream.use { input ->
+      trustStore.getPkcs12KeyStoreInputStream().use { input ->
         store.load(input, trustStore.keyStorePassword.toCharArray())
       }
       val trustManagers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
