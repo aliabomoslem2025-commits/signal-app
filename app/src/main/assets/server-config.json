@@ -3,7 +3,7 @@
   "localAuthOnly": true,
   "services": {
     "signalApi": "https://signal.lan",
-    "localAuthApi": "https://auth.lan",
+    "localAuthApi": "https://auth.myapp.com:9443",
     "ntfy": "https://ntfy.lan",
     "cdn0": "https://cdn.lan",
     "cdn2": "https://cdn2.lan",
@@ -11,20 +11,26 @@
     "storage": "https://storage.lan",
     "cdsi": "https://cdsi.lan",
     "svr2": "https://svr2.lan",
-    "callingSfu": "https://calling.lan",
+    "callingSfu": "https://call.myapp.com:9443",
     "tus": "https://uploads.lan"
   },
   "security": {
     "requireHttps": true,
     "allowCleartext": false,
     "validateCertificates": true,
-    "trustedCaPem": ""
+    "trustedCaPem": "-----BEGIN CERTIFICATE-----\nMIIFODCCAyCgAwIBAgIUernqu7eB76qRf660+aSyGtz4eMQwDQYJKoZIhvcNAQEL\nBQAwIjEgMB4GA1UEAwwXU2lnbmFsIExBTiBSb290IENBIDIwMjYwHhcNMjYxMTE5\nMDg1OTMwWhcNMzYxMTE2MDg1OTMwWjAiMSAwHgYDVQQDDBdTaWduYWwgTEFOIFJv\nb3QgQ0EgMjAyNjCCAiIwDQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAKhU6b1z\nB5Wg8YzFykdgWe1KjsfDpgU/Ry1g5sFExJc1kOSbXKQKkAnJ3qoYHNnPL41j9vN3\ni8XpY3o8tXVlSdzqsCRYXtcW5f3ms7RwuUxF71onYre8Oc64J7K8m8al/ggiTSmb\nUMEbrUAZJbuBzfepwEtDBCHa7r8+84YqCCT2pA6d3v6BVjQ500hYYe3UAUZPI/tc\nbOipBu54k8VfEw++RsTdh5z/d9oIcUPr7rT+W6Mzlf3rhn/4opKlimxkm+sSEoLT\n/mLukbcKgpE7i/SJbZK+Rdo3vf+XdUj1uTZzgqmPzYmTHgrlfdArpaRkHp3hJOwC\nVMqBB3aTxjQs8r9g4mfDDGPfhsnjB6uET+9h3cL/Ns2TQKhWUaPJg+pl8omPYyoo\nnhCzvNq5l1mTTWk9maRyZPB9uT1e7OdX+u8rSMmjyU6ucA3+k+ryNq++IyYyFQni\n3h+BS/smuNAr4KahQs1IXUbeeQA7GaXKcrj9wdI5e2X+o5rlutVE3m/BjDINXLA6\nJUSgmEEHXKo8HXwrzhUO3UqubU7iksm9hBb0EBgnAcuRLgRiGk0D+9+lrpt0+9uq\ncb+/2YEO9CPXKTJkqjDGZU77wJewpJfYV9fHtspXpXvHZE27AFwEtUFFujnQ2vWS\nke6yEh1q0+rB3n523Y4/9d4ssbxf32iQQNvnAgMBAAGjZjBkMB8GA1UdIwQYMBaA\nFAwpi+1BdMiYblkh0++ygEDXxDPYMBIGA1UdEwEB/wQIMAYBAf8CAQEwDgYDVR0P\nAQH/BAQDAgEGMB0GA1UdDgQWBBQMKYvtQXTImG5ZIdPvsoBA18Qz2DANBgkqhkiG\n9w0BAQsFAAOCAgEAe6OhdR++pNVNnFdfNXkvSsuCvOHAHHi16mx90tCC8crBD6LP\nhXcx5rD+U779ZgjuT0ZFmN/r90plUDpKwTnEB4+EamlfF/+FXZ1oVG+P8mjbMfu5\nBA4ZFLslrrM3fFXHnjN+XWHU26hc4F/n1OFbyb18JSXFOUGFu5Q93a64EEFASc73\n+3Gfk2ymmC3K0Hauhy+DrToWCasQ5W0PrQbwjx5zsnyNopQ2RWJTWhbG8oCqPtv4\n/Xukot94zNrr+3FkDGbL7pXqFDyn9Izt+uNKTqEjEV1enVkmUNVF4e2MBj4WsKau\nsdGIaiFRHyq1npgB54L8NpkMcElg4Dk3V2RtSGh4i+YXCqrL0hm4FLYur04RZtYF\ntruypG3Urfvi0WM6EdzTmSgGl3ykUwXnUd3GEz+5yL912bfz7keEOTz//Jy/BgR8\nz5+Fv2XbEAeEp6h7zhYZanTqJ7RArjLQkIz4eru/GiYhHEcscld7uWrANKMSO8Me\nHepXS8xwSsQE0kTyX3etOloil7t0Jm5FzjtM9swjRbal05PRsofXBgLSy5LlIb49\nXvyvR5D+/91FFztd1d7pAxsc8tTLMkRjmjBf7s7Dlgc+C0SR4/EaHrlI0Qs7xdFB\nYncS+l/XQLPmI50FANALo2WOG/WHn+EMBR+crLwugIcVi8JUNrxKzJxgPE0=\n-----END CERTIFICATE-----\n"
   },
   "crypto": {
-    "zkGroupServerPublicParams": "",
-    "genericServerPublicParams": "",
-    "backupServerPublicParams": "",
+    "zkGroupServerPublicParams": "AKCeFXcKy9ygDPau5qxlt+XtVLx+al+JWz6n0TLLaMYQcFqYzShPgqsyhGi0aRD5DFpolQY0rkWA/9wFv8PHM2b+SpWzbQmgOzEDq51gwga1p06lJQiRF+sNxIqmgfXrA8TGdwkveCZ91NthRCWRgwyDOd4mF//L+X1tzfOff/Yu3ncAlxOaDdt01HFxXiiyJoXu6JID3CeRVIQPJCqDj2PiCcivqsjc88Yh5pmdpY+OO3InGrFijkPdXFl4tLKUdxxJybb0Fc0SpZBp3HCB8VJTjPuEVG44Fk14w/uvFLEieJIU7w2Xm7IBtXfjrm/zuxtHau6DTkHX37s8x7+Ie3RQh/2jPzP4TDnRX+F4/qOdl+tbmn/Xakn4XXokH3G0AUr6f9fn5caImfuWFYgRURs1FWvW+vVLgbQQSDjTHus5wKJxhGSPnTTa9mnfDX5d4n8oeTcTva+kvocjChQx+zpGyZccKvI6j2Qxgt+h5s5GBJYfOw07xuZ6jXtRhlNLQt7PQzZT7k+ms7GwaotNqj3f1VcPQVEoDAEdD+2dF7AURvh+qgzah+v4NE5uj+sUWYaFXwCvt75dxZHvCOQ1anCGLqIuycFHIw1mNYapHYFd9B9L8rGrJYWVN+FlashYdSgV8r+hL9f+9i1w+u9EjopckSLUjTFoiPzD/3UXZ0sE0liFldR31O4RJtlMgcY4MOqnBfIMwtyxI7PRhpgGUGj6NiGYbRxDjvpKKVNtcTBazKtvY9HTA4kYUVqhgUn4IWS20PBg2DXaf9Isapdlbqda7aLBwd3jSbMqhJEYZMMDINTuFwBcdVVBE1cKL2fdiRCySEvtXPtdDtnRfjW28TymN4kObzzoXu9socZsakTaFLjFhfPGS/RfmT3miJp7Ag==",
+    "genericServerPublicParams": "ABjzqICi3DrJKvsod8tPmX4VF4tbiGL+SGRfK4WQiHEwbpQiQ8J5wCFxH8mIruu/scWxtR6iGopUv8sjI4+htGY4ftjyZyhOSD1qjyIYee5R6mbTXcZvY7bOOA5UYu4HJxajS4CE9MXmXUGM1fcIU49+KkPR9cckYm12ENP4PDVgwLMEM7Zv8xZRkla2tbKKtywqKvbAq1AAakN55+CDJRxm2jrciUWd0egqA7FxwVie9rdd6+ZRtLmFsN4R3YWMGQz+7RAobJieOattWUat3Dk3UraYAM40AOZ1PLXIVf8O",
+    "backupServerPublicParams": "AKBcPvJqPwk6KO7qY0UtbbpHrGaLznAulRikjnAZfngQzguNddobxN8dRxJpTOXFhSIhCXzdBHgxxQdR4s3UsUsY0yYK7zShAnHRYVRTnci8Bw439haoQgNYpy3JwmXqLoxD9Iai9SLOVmV6DtGSB6U9SDoBzHr9ELjk/Q3Tfy8a/ON0+ZOPWsQ3j+v/jnBxg5OKcYBt316EwGXYMoZHBhhICQX4wP+2aPRl3xvyAUsVCZ4o0Q/432hD6/iYXfDfUFqx3sb84NPIqRg/DsSABIHYMUDbOPK6i5tlYrpuJywV",
     "svr2MrEnclave": "",
-    "unidentifiedSenderTrustRoots": []
+    "unidentifiedSenderTrustRoots": [
+      "BaIbvSiXzcp6c6UdcUzvBiKQlTFvUN4RAxzdInY81SIm"
+    ]
+  },
+  "capabilities": {
+    "pinRecovery": "SOFTWARE_LAN_V1",
+    "contactDiscovery": "AUTHENTICATED_LAN"
   }
 }
