@@ -9,7 +9,6 @@
     "cdn2": "https://cdn2.lan",
     "cdn3": "https://cdn3.lan",
     "storage": "https://storage.lan",
-    "cdsi": "https://cdsi.lan",
     "svr2": "https://svr2.lan",
     "callingSfu": "https://call.myapp.com:9443",
     "tus": "https://uploads.lan"

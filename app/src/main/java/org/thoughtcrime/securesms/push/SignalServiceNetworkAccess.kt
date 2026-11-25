@@ -8,7 +8,6 @@ import org.signal.core.util.logging.Log
 import org.signal.libsignal.zkgroup.GenericServerPublicParams
 import org.signal.libsignal.zkgroup.ServerPublicParams
 import org.signal.network.config.SignalCdnUrl
-import org.signal.network.config.SignalCdsiUrl
 import org.signal.network.config.SignalServiceConfiguration
 import org.signal.network.config.SignalServiceUrl
 import org.signal.network.config.SignalStorageUrl
@@ -91,7 +90,7 @@ class SignalServiceNetworkAccess(context: Context) {
       3 to arrayOf(SignalCdnUrl(endpoints.cdn3Url, lanTrust))
     ),
     signalStorageUrls = arrayOf(SignalStorageUrl(endpoints.storageUrl, lanTrust)),
-    signalCdsiUrls = arrayOf(SignalCdsiUrl(endpoints.cdsiUrl, lanTrust)),
+    signalCdsiUrls = emptyArray(),
     signalSvr2Urls = arrayOf(SignalSvr2Url(endpoints.svr2Url, lanTrust)),
     networkInterceptors = networkInterceptors,
     dns = Optional.of(DNS),

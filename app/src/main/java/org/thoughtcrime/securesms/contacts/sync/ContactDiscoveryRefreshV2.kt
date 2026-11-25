@@ -13,26 +13,22 @@ import org.thoughtcrime.securesms.contacts.sync.FuzzyPhoneNumberHelper.InputResu
 import org.thoughtcrime.securesms.contacts.sync.FuzzyPhoneNumberHelper.OutputResult
 import org.thoughtcrime.securesms.database.RecipientTable.CdsV2Result
 import org.thoughtcrime.securesms.database.SignalDatabase
-import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
-import org.thoughtcrime.securesms.net.SignalNetwork
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.util.SignalE164Util
 import org.whispersystems.signalservice.api.cds.CdsiV2Service
-import org.whispersystems.signalservice.api.push.exceptions.CdsiInvalidTokenException
 import org.whispersystems.signalservice.api.push.exceptions.CdsiResourceExhaustedException
 import java.io.IOException
-import java.util.Optional
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
 
 /**
- * Performs a CDS refresh using CDSv2.
+ * Performs contact directory refreshes through the trusted LAN directory.
  */
 object ContactDiscoveryRefreshV2 {
 
   // Using Log.tag will cut off the version number
-  private const val TAG = "CdsRefreshV2"
+  private const val TAG = "LanDirectoryRefresh"
 
   /**
    * The maximum number items we will allow in a 'one-off' request.
@@ -92,18 +88,7 @@ object ContactDiscoveryRefreshV2 {
   @WorkerThread
   @Synchronized
   fun lookupE164(e164: String): ContactDiscovery.LookupResult? {
-    val result = if (BuildConfig.LAN_NO_ENCLAVE) {
-      LanContactDiscovery.lookup(setOf(e164), 10_000)
-    } else SignalNetwork.cdsApi.getRegisteredUsers(
-      previousE164s = emptySet(),
-      newE164s = setOf(e164),
-      serviceIds = SignalDatabase.recipients.getAllServiceIdProfileKeyPairs(),
-      token = Optional.empty(),
-      timeoutMs = 10_000,
-      libsignalNetwork = AppDependencies.libsignalNetwork
-    ) {
-      Log.i(TAG, "Ignoring token for one-off lookup.")
-    }
+    val result = LanContactDiscovery.lookup(setOf(e164), 10_000)
 
     val response = when (result) {
       is NetworkResult.Success -> result.result
@@ -115,10 +100,6 @@ object ContactDiscoveryRefreshV2 {
             throw e
           }
 
-          is CdsiInvalidTokenException -> {
-            Log.w(TAG, "We did not provide a token, but still got a token error! Unexpected, but ignoring.")
-            throw e
-          }
 
           else -> throw e
         }
@@ -172,27 +153,7 @@ object ContactDiscoveryRefreshV2 {
 
     stopwatch.split("preamble")
 
-    val result = if (BuildConfig.LAN_NO_ENCLAVE) {
-      LanContactDiscovery.lookup(previousE164s + newE164s, timeoutMs)
-    } else SignalNetwork.cdsApi.getRegisteredUsers(
-      previousE164s = previousE164s,
-      newE164s = newE164s,
-      serviceIds = SignalDatabase.recipients.getAllServiceIdProfileKeyPairs(),
-      token = Optional.ofNullable(token),
-      timeoutMs = timeoutMs,
-      libsignalNetwork = AppDependencies.libsignalNetwork
-    ) { tokenToSave ->
-      stopwatch.split("network-pre-token")
-      if (!isPartialRefresh) {
-        SignalStore.misc.cdsToken = tokenToSave
-        SignalDatabase.cds.updateAfterFullCdsQuery(previousE164s + newE164s, allE164s + newE164s)
-        Log.d(TAG, "Token saved!")
-      } else {
-        SignalDatabase.cds.updateAfterPartialCdsQuery(newE164s)
-        Log.d(TAG, "Ignoring token.")
-      }
-      stopwatch.split("cds-db")
-    }
+    val result = LanContactDiscovery.lookup(previousE164s + newE164s, timeoutMs)
 
     val response: CdsiV2Service.Response = when (result) {
       is NetworkResult.Success -> result.result
@@ -204,12 +165,6 @@ object ContactDiscoveryRefreshV2 {
             throw e
           }
 
-          is CdsiInvalidTokenException -> {
-            Log.w(TAG, "Our token was invalid! Only thing we can do now is clear our local state :(")
-            SignalStore.misc.cdsToken = null
-            SignalDatabase.cds.clearAll()
-            throw e
-          }
 
           else -> throw e
         }
