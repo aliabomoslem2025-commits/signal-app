@@ -192,7 +192,7 @@ dependencyResolutionManagement {
       forRepository {
         maven {
           name = "SignalVerifiedLanNative"
-          url = uri("file:///home/phantom/AndroidProject/Signal/Server/signal-server/.local-workspace/reports/native-x86-lan-1795847891975201417/maven")
+          url = uri("file:///home/phantom/AndroidProject/Signal/Server/signal-server/.local-workspace/reports/native-x86-lan-1795849506464867710/maven")
           metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }
         }
       }

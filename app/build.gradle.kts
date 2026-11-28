@@ -1258,3 +1258,16 @@ abstract class RenameApkTask : DefaultTask() {
     }
   }
 }
+
+// BEGIN SIGNAL LAN ADAPTER KOTLIN INPUTS
+// Explicit inputs for the LAN adapters; retain the normal Android source sets.
+// KotlinCompile.source is additive, not a replacement for standard source roots.
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).configureEach {
+  if (!name.contains("UnitTest") && !name.contains("AndroidTest")) {
+    source("$projectDir/src/main/java/org/thoughtcrime/securesms/contacts/sync/LanContactDiscovery.kt")
+    source("$projectDir/src/main/java/org/thoughtcrime/securesms/pin/LanSecureValueRecovery.kt")
+    source("$projectDir/src/main/java/org/thoughtcrime/securesms/pin/LanSvrAuthorization.kt")
+    source("$projectDir/src/main/java/org/thoughtcrime/securesms/registration/local/LanHttpClient.kt")
+  }
+}
+// END SIGNAL LAN ADAPTER KOTLIN INPUTS
