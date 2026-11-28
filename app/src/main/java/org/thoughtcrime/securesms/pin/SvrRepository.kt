@@ -52,7 +52,7 @@ object SvrRepository {
     LanSecureValueRecovery(AppDependencies.application) {
       // Only the existing account-authenticated credential endpoint is reused.
       // The software implementation never opens an SVR2 enclave socket.
-      AppDependencies.signalServiceAccountManager.getSecureValueRecoveryV2("").authorization()
+      LanSvrAuthorization.fetch()
     }
   } else {
     AppDependencies.signalServiceAccountManager.getSecureValueRecoveryV2(BuildConfig.SVR2_MRENCLAVE)

@@ -367,7 +367,7 @@ class AppRegistrationNetworkController(
     masterKey: MasterKey
   ): RequestResult<SvrCredentials?, BackupMasterKeyError> = withContext(Dispatchers.IO) {
     try {
-      val svr2 = AppDependencies.signalServiceAccountManager.getSecureValueRecoveryV2(BuildConfig.SVR2_MRENCLAVE)
+      val svr2 = SvrRepository.primaryImplementation()
       val session = svr2.setPin(pin, masterKey)
       when (val response = session.execute()) {
         is BackupResponse.Success -> {
@@ -423,7 +423,7 @@ class AppRegistrationNetworkController(
 
   override suspend fun getSvrCredentials(): RequestResult<SvrCredentials, GetSvrCredentialsError> = withContext(Dispatchers.IO) {
     try {
-      val svr2 = AppDependencies.signalServiceAccountManager.getSecureValueRecoveryV2(BuildConfig.SVR2_MRENCLAVE)
+      val svr2 = SvrRepository.primaryImplementation()
       val auth = svr2.authorization()
       RequestResult.Success(SvrCredentials(auth.username(), auth.password()))
     } catch (e: IOException) {

@@ -41,6 +41,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.autofill.contentType
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -78,6 +80,16 @@ fun VerificationCodeScreen(
 ) {
   val snackbarHostState = remember { SnackbarHostState() }
   val resources = LocalResources.current
+
+  val focusManager = LocalFocusManager.current
+  val keyboardController = LocalSoftwareKeyboardController.current
+
+  LaunchedEffect(state.localAuth, state.pendingLocalCode) {
+    if (state.localAuth && state.pendingLocalCode != null) {
+      keyboardController?.hide()
+      focusManager.clearFocus(force = true)
+    }
+  }
 
   LaunchedEffect(state.rateLimits) {
     if (state.smsResendCountdown() != null || state.callRequestCountdown() != null) {
