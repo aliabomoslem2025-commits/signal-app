@@ -182,3 +182,22 @@ include(":microbenchmark")
 project(":app").name = "Signal-Android"
 
 rootProject.name = "Signal"
+
+// BEGIN LOCAL SIGNAL LAN NATIVE REPOSITORY
+// Local deployment only. Use the verified AAR, never the upstream native artifact.
+check(!extra.has("libsignalClientPath")) { "Remove libsignalClientPath override for the LAN AAR" }
+dependencyResolutionManagement {
+  repositories {
+    exclusiveContent {
+      forRepository {
+        maven {
+          name = "SignalVerifiedLanNative"
+          url = uri("file:///home/phantom/AndroidProject/Signal/Server/signal-server/.local-workspace/reports/native-x86-lan-1795847891975201417/maven")
+          metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }
+        }
+      }
+      filter { includeModule("org.signal", "libsignal-android") }
+    }
+  }
+}
+// END LOCAL SIGNAL LAN NATIVE REPOSITORY
