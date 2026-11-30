@@ -12,6 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Export only tracked repository source for independent audit
+        run: git archive --format=tar.gz --output="$RUNNER_TEMP/lan-source-snapshot.tar.gz" HEAD
+      - name: Preserve the tracked source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: lan-source-snapshot
+          path: ${{ runner.temp }}/lan-source-snapshot.tar.gz
+          if-no-files-found: error
+      - name: Resolve Git LFS test images
+        continue-on-error: true
+        run: git lfs pull
       - name: Inventory remaining cloud dependencies without logging secrets
         run: python3 scripts/lan_full_audit.py --output "$RUNNER_TEMP/lan-source-inventory.json"
       - name: Preserve the complete inventory
