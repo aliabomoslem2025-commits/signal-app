@@ -984,6 +984,22 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
     Log.w(TAG, "onSendCallMessageToAdhocGroup(): not handled yet!");
   }
 
+  private boolean isConfiguredCallingOrigin(@NonNull String url) {
+    try {
+      java.net.URI expected = java.net.URI.create(org.thoughtcrime.securesms.registration.local.LocalServerConfig.Companion.load(context).getCallingSfuUrl());
+      java.net.URI target = java.net.URI.create(url);
+      int expectedPort = expected.getPort() == -1 ? 443 : expected.getPort();
+      int targetPort = target.getPort() == -1 ? 443 : target.getPort();
+      return "https".equalsIgnoreCase(target.getScheme()) &&
+             expected.getHost().equalsIgnoreCase(target.getHost()) &&
+             expectedPort == targetPort &&
+             target.getRawUserInfo() == null &&
+             target.getRawFragment() == null;
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
+  }
+
   @Override
   public void onSendHttpRequest(long requestId, @NonNull String url, @NonNull CallManager.HttpMethod httpMethod, @Nullable List<HttpHeader> headers, @Nullable byte[] body) {
     if (callManager == null) {
@@ -993,6 +1009,15 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
 
     Log.i(TAG, "onSendHttpRequest(): request_id: " + requestId);
     SignalExecutors.BOUNDED_IO.execute(() -> {
+      if (!isConfiguredCallingOrigin(url)) {
+        Log.w(TAG, "Rejected HTTP request outside the configured LAN calling origin");
+        try {
+          callManager.httpRequestFailed(requestId);
+        } catch (CallException e) {
+          Log.w(TAG, "Failed to report rejected calling request", e);
+        }
+        return;
+      }
       List<Pair<String, String>> headerPairs;
       if (headers != null) {
         headerPairs = headers.stream()

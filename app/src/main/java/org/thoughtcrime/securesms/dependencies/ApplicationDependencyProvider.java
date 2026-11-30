@@ -379,7 +379,7 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
     Network network = new Network(BuildConfig.LIBSIGNAL_NET_ENV, StandardUserAgentInterceptor.USER_AGENT, RemoteConfig.getLibsignalConfigs(), Network.BuildVariant.PRODUCTION);
     LibSignalNetworkExtensions.applyConfiguration(network, config);
 
-    ProxyConfig proxyConfig = ProxyConfig.resolve(config, BuildConfig.SIGNAL_URL);
+    ProxyConfig proxyConfig = ProxyConfig.Direct.INSTANCE;
     LibSignalNetworkExtensions.configureProxy(network, proxyConfig);
     proxyState.update(proxyConfig);
 

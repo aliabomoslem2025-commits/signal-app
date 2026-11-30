@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
 errors = []
@@ -27,7 +28,12 @@ services = settings.get("services", {})
 required = ["signalApi", "localAuthApi", "ntfy", "cdn0", "cdn2", "cdn3", "storage", "cdsi", "svr2", "callingSfu", "tus"]
 for service in required:
     url = services.get(service, "")
-    check(url.startswith("https://") and "@" not in url, f"{service} must be HTTPS and not contain embedded credentials")
+    parts = urlsplit(url)
+    host = (parts.hostname or "").lower().rstrip(".")
+    blocked = ("signal.org", "signal.me", "signal.art", "signal.link", "signal.app", "signalcaptchas.org")
+    check(parts.scheme == "https" and bool(host) and parts.username is None and parts.password is None and not parts.query and not parts.fragment,
+          f"{service} must be HTTPS and not contain embedded credentials, query or fragment")
+    check(not any(host == suffix or host.endswith("." + suffix) for suffix in blocked), f"{service} points to a public Signal host")
 for name in ("publisherToken", "adminToken", "internalToken", "secretKey", "privateKey"):
     check(name not in str(settings), f"Do not embed {name} in an APK")
 
@@ -64,6 +70,8 @@ check("CustomDns(\"1.1.1.1\")" not in network, "Public Cloudflare DNS must be ab
 
 gradle = read("app/build.gradle.kts")
 check("lanDocument" in gradle and "Release blocked" in gradle, "Gradle must read LAN JSON and block unconfigured releases")
+check("https://chat.staging.signal.org" not in gradle and "https://updates.signal.org" not in gradle, "Public flavor or updater URLs remain")
+check("updates2.signal.org" not in read("app/src/main/java/org/thoughtcrime/securesms/s3/S3.kt"), "Public S3 host remains")
 check("libs.firebase.messaging" not in gradle, "Firebase Messaging runtime dependency must be removed")
 check("firebase-messaging =" not in read("gradle/libs.versions.toml"), "Firebase Messaging version catalog entry remains")
 check("LAN1." in read("app/src/main/java/org/thoughtcrime/securesms/registration/local/LocalDeviceAuthClient.kt"), "Signed LAN registration ticket required")

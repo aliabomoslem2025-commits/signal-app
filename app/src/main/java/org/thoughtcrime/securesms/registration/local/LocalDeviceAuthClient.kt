@@ -120,7 +120,7 @@ class LocalDeviceAuthClient(context: Context) {
   private fun post(path: String, body: JSONObject): JSONObject {
     val url = URL(config.localAuthApiUrl + path)
     require(url.protocol.equals("https", true)) { "Local authentication must use HTTPS" }
-    val connection = (url.openConnection() as HttpsURLConnection).apply {
+    val connection = (url.openConnection(java.net.Proxy.NO_PROXY) as HttpsURLConnection).apply {
       // Java's platform hostname verification stays enabled; only the explicit
       // bundled LAN CA is trusted. Do not disable certificate validation.
       val trustStore = LocalServerTrustStore(app)
@@ -131,6 +131,7 @@ class LocalDeviceAuthClient(context: Context) {
       val trustManagers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
       val tls = SSLContext.getInstance("TLS").apply { init(null, trustManagers.trustManagers, null) }
       sslSocketFactory = tls.socketFactory
+      instanceFollowRedirects = false
       requestMethod = "POST"
       connectTimeout = 8000
       readTimeout = 8000

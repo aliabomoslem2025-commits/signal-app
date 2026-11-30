@@ -996,6 +996,8 @@ public class PushServiceSocket {
     OkHttpClient     okHttpClient     = connectionHolder.getClient()
                                                         .newBuilder()
                                                         .followRedirects(false)
+                                                        .followSslRedirects(false)
+                                                        .proxy(java.net.Proxy.NO_PROXY)
                                                         .connectTimeout(soTimeoutMillis, TimeUnit.MILLISECONDS)
                                                         .readTimeout(soTimeoutMillis, TimeUnit.MILLISECONDS)
                                                         .build();
