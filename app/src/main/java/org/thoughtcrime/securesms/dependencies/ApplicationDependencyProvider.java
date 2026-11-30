@@ -591,14 +591,18 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
   @Override
   public @NonNull OkHttpClient provideOkHttpClient() {
     try {
-      X509TrustManager trustManager = BlacklistingTrustManager.createForDefaultTrustStore();
+      X509TrustManager trustManager = (X509TrustManager) BlacklistingTrustManager.createFor(new org.thoughtcrime.securesms.push.LocalServerTrustStore(context))[0];
       SSLContext       sslContext   = SSLContext.getInstance("TLS");
 
       sslContext.init(null, new TrustManager[] { trustManager }, null);
 
       return new OkHttpClient.Builder()
           .sslSocketFactory(new Tls12SocketFactory(sslContext.getSocketFactory()), trustManager)
+          .addInterceptor(org.thoughtcrime.securesms.net.LanOriginInterceptor.forConfig(org.thoughtcrime.securesms.registration.local.LocalServerConfig.Companion.load(context)))
           .addInterceptor(new StandardUserAgentInterceptor())
+          .proxy(java.net.Proxy.NO_PROXY)
+          .followRedirects(false)
+          .followSslRedirects(false)
           .dns(SignalServiceNetworkAccess.DNS)
           .build();
     } catch (NoSuchAlgorithmException | KeyManagementException e) {

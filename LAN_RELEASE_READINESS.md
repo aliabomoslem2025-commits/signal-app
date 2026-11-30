@@ -159,3 +159,7 @@ The branch intentionally remains **Draft** until all tests above pass.
 - Full source inventory is available via `python3 scripts/lan_static_inventory.py`. It reports references, not observed traffic. WAN-denied device testing is still mandatory.
 
 - Local device authentication also disallows redirect and system proxy forwarding. RingRTC HTTP requests must match the configured HTTPS SFU origin; server-provided TURN candidates still require LAN firewall verification. Native proxy selection is explicitly direct; this does not replace native endpoint configuration.
+
+## Shared HTTP egress policy
+
+The app's shared HTTP client and service/CDN REST clients enforce the exact configured HTTPS origins before connection and disable automatic redirects and system proxies. RingRTC 307 redirects may only stay on the original HTTPS origin. Generic external web link previews, public diagnostic uploads, and Play billing are disabled; internal sticker/group/call links are preserved. Native libsignal, third-party SDKs, OS services and WebRTC media sockets require independent WAN-denied testing; Java interceptors are not a process firewall.

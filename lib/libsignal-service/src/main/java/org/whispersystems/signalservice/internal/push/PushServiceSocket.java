@@ -1028,10 +1028,10 @@ public class PushServiceSocket {
         String  location = response.header("Location");
         HttpUrl newUrl   = location != null ? request.url().resolve(location) : null;
 
-        if (newUrl != null) {
+        if (newUrl != null && newUrl.isHttps() && request.url().host().equals(newUrl.host()) && request.url().port() == newUrl.port() && newUrl.username().isEmpty() && newUrl.password().isEmpty()) {
           request = request.newBuilder().url(newUrl).build();
         } else {
-          return new CallingResponse.Error(requestId, new IOException("Received redirect without a valid Location header"));
+          return new CallingResponse.Error(requestId, new IOException("Received calling redirect outside the configured origin"));
         }
       } catch (IOException e) {
         Log.w(TAG, "Exception during ringrtc http call.", e);
@@ -1098,7 +1098,10 @@ public class PushServiceSocket {
       OkHttpClient.Builder builder = new OkHttpClient.Builder()
                                                      .sslSocketFactory(new Tls12SocketFactory(context.getSocketFactory()), (X509TrustManager)trustManagers[0])
                                                      .connectionSpecs(url.getConnectionSpecs().orElse(Util.immutableList(ConnectionSpec.RESTRICTED_TLS)))
-                                                     .dns(dns.orElse(Dns.SYSTEM));
+                                                     .dns(dns.orElse(Dns.SYSTEM))
+                                                      .proxy(java.net.Proxy.NO_PROXY)
+                                                      .followRedirects(false)
+                                                      .followSslRedirects(false);
 
       if (proxy.isPresent()) {
         builder.socketFactory(new TlsProxySocketFactory(proxy.get().getHost(), proxy.get().getPort(), dns));

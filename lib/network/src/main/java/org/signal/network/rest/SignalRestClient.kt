@@ -118,6 +118,9 @@ class SignalRestClient @JvmOverloads constructor(
           .sslSocketFactory(Tls12SocketFactory(sslContext.socketFactory), trustManagers[0] as X509TrustManager)
           .connectionSpecs(url.connectionSpecs.orElse(listOf(ConnectionSpec.RESTRICTED_TLS))!!)
           .dns(dns.orElse(Dns.SYSTEM)!!)
+          .proxy(java.net.Proxy.NO_PROXY)
+          .followRedirects(false)
+          .followSslRedirects(false)
           .connectionPool(ConnectionPool(5, 45, TimeUnit.SECONDS))
           .dispatcher(Dispatcher().apply { maxRequestsPerHost = 32 })
 

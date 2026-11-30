@@ -67,7 +67,6 @@ public class SubmitDebugLogRepository {
   private static final char   TITLE_DECORATION = '=';
   private static final int    MIN_DECORATIONS  = 5;
   private static final int    SECTION_SPACING  = 3;
-  private static final String API_ENDPOINT     = "https://debuglogs.org";
 
   /** Ordered list of log sections. */
   private static final List<LogSection> SECTIONS = new ArrayList<LogSection>() {{
@@ -321,50 +320,7 @@ public class SubmitDebugLogRepository {
 
   @WorkerThread
   private @NonNull String uploadContent(@NonNull String contentType, @NonNull RequestBody requestBody) throws IOException {
-    OkHttpClient client = AppDependencies.getOkHttpClient().newBuilder()
-                                             .readTimeout(30, TimeUnit.SECONDS)
-                                             .writeTimeout(30, TimeUnit.SECONDS)
-                                             .build();
-
-    try (Response response = client.newCall(new Request.Builder().url(API_ENDPOINT).get().build()).execute()) {
-      ResponseBody body = response.body();
-
-      if (!response.isSuccessful()) {
-        throw new IOException("Unsuccessful response: " + response);
-      }
-
-      JSONObject            json   = new JSONObject(body.string());
-      String                url    = json.getString("url");
-      JSONObject            fields = json.getJSONObject("fields");
-      String                item   = fields.getString("key");
-      MultipartBody.Builder post   = new MultipartBody.Builder();
-      Iterator<String>      keys   = fields.keys();
-
-      post.addFormDataPart("Content-Type", contentType);
-
-      while (keys.hasNext()) {
-        String key = keys.next();
-        post.addFormDataPart(key, fields.getString(key));
-      }
-
-      post.addFormDataPart("file", "file", requestBody);
-
-      try (Response postResponse = client.newCall(new Request.Builder().url(url).post(post.build()).build()).execute()) {
-        if (!postResponse.isSuccessful()) {
-          if (RemoteConfig.internalUser()) {
-            Log.w(TAG, "Internal user failed to upload log: " + postResponse + ", body: " + postResponse.body().string());
-            Log.w(TAG, "debuglogs.org response: " + json.toString(2));
-            Log.w(TAG, "RequestBody length: " + requestBody.contentLength());
-          }
-          throw new IOException("Bad response: " + postResponse);
-        }
-      }
-
-      return API_ENDPOINT + "/" + item;
-    } catch (JSONException e) {
-      Log.w(TAG, "Error during upload.", e);
-      throw new IOException(e);
-    }
+    throw new IOException("Remote debug log upload is disabled in the LAN build");
   }
 
   @WorkerThread

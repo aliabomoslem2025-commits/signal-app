@@ -6,7 +6,6 @@ import org.signal.donations.StripeApi
 import org.thoughtcrime.securesms.BuildConfig
 
 object Environment {
-  private const val GOOGLE_PLAY_BILLING_APPLICATION_ID = "org.thoughtcrime.securesms"
 
   const val IS_STAGING: Boolean = BuildConfig.BUILD_ENVIRONMENT_TYPE == "Staging" || BuildConfig.BUILD_ENVIRONMENT_TYPE == "Pnp" || BuildConfig.BUILD_ENVIRONMENT_TYPE == "Backup"
   const val IS_NIGHTLY: Boolean = BuildConfig.BUILD_DISTRIBUTION_TYPE == "nightly"
@@ -31,7 +30,7 @@ object Environment {
   /** Whether this build is distributed through the Play Store, and so can use Google Play billing at all. */
   @JvmStatic
   fun supportsGooglePlayBilling(): Boolean {
-    return BuildConfig.APPLICATION_ID == GOOGLE_PLAY_BILLING_APPLICATION_ID
+    return false // No Google Play billing in the LAN build.
   }
 
   object Backups {

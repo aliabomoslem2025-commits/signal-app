@@ -44,6 +44,7 @@ class SignalServiceNetworkAccess(context: Context) {
   private val lanTrust: TrustStore = LocalServerTrustStore(context)
 
   private val networkInterceptors: List<Interceptor> = listOf(
+    org.thoughtcrime.securesms.net.LanOriginInterceptor.forConfig(endpoints),
     StandardUserAgentInterceptor(),
     StorageServiceSizeLoggingInterceptor(),
     RemoteDeprecationDetectorInterceptor(this::getConfiguration),

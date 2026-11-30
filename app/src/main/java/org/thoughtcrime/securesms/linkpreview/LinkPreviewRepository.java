@@ -143,27 +143,9 @@ public class LinkPreviewRepository {
     } else if (CallLinks.isCallLink(url)) {
       metadataController = fetchCallLinkPreview(context, url, callback);
     } else {
-      metadataController = fetchMetadata(url, metadata -> {
-        if (metadata.isEmpty()) {
-          callback.onError(Error.PREVIEW_NOT_AVAILABLE);
-          return;
-        }
-
-        if (!metadata.getImageUrl().isPresent()) {
-          callback.onSuccess(new LinkPreview(url, metadata.getTitle().orElse(""), metadata.getDescription().orElse(""), metadata.getDate(), Optional.empty()));
-          return;
-        }
-
-        RequestController imageController = fetchThumbnail(metadata.getImageUrl().get(), attachment -> {
-          if (!metadata.getTitle().isPresent() && !attachment.isPresent()) {
-            callback.onError(Error.PREVIEW_NOT_AVAILABLE);
-          } else {
-            callback.onSuccess(new LinkPreview(url, metadata.getTitle().orElse(""), metadata.getDescription().orElse(""), metadata.getDate(), attachment));
-          }
-        });
-
-        compositeController.addController(imageController);
-      });
+      // Do not fetch arbitrary web pages from a LAN messenger. Internal Signal-format links above remain supported.
+      callback.onError(Error.PREVIEW_NOT_AVAILABLE);
+      return compositeController;
     }
 
     compositeController.addController(metadataController);

@@ -403,7 +403,7 @@ class InternetConnectivityMonitor(
 
     val request = NetworkRequest.Builder()
       .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN) // VPNs are excluded by default
-      .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+      .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) // A private LAN need not have Internet reachability.
       .build()
 
     callback.bootstrap()
