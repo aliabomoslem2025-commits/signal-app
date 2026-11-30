@@ -598,7 +598,6 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
 
       return new OkHttpClient.Builder()
           .sslSocketFactory(new Tls12SocketFactory(sslContext.getSocketFactory()), trustManager)
-          .addInterceptor(org.thoughtcrime.securesms.net.LanOriginInterceptor.forConfig(org.thoughtcrime.securesms.registration.local.LocalServerConfig.Companion.load(context)))
           .addInterceptor(new StandardUserAgentInterceptor())
           .proxy(java.net.Proxy.NO_PROXY)
           .followRedirects(false)

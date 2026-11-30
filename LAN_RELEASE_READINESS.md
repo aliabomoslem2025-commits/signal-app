@@ -158,11 +158,11 @@ The branch intentionally remains **Draft** until all tests above pass.
 - **Native transport remains a release blocker:** the app constructs `Network(BuildConfig.LIBSIGNAL_NET_ENV, ...)`, and authenticated/unauthenticated `LibSignalChatConnection` uses it. A matching LAN-configured libsignal native build is required; changing Java URLs alone does not configure native chat, CDSI, SVR or key transparency. Verify the actual native artifacts installed on the build host. Do not treat these changes as proof of an offline working APK.
 - Full source inventory is available via `python3 scripts/lan_static_inventory.py`. It reports references, not observed traffic. WAN-denied device testing is still mandatory.
 
-- Local device authentication also disallows redirect and system proxy forwarding. RingRTC HTTP requests must match the configured HTTPS SFU origin; server-provided TURN candidates still require LAN firewall verification. Native proxy selection is explicitly direct; this does not replace native endpoint configuration.
+- Local device authentication also disallows redirect and system proxy forwarding. RingRTC HTTP redirect validation remains same-origin; server-provided TURN candidates still require the host/LAN firewall to permit the configured media ports. Native proxy selection is explicitly direct; this does not replace native endpoint configuration.
 
-## Shared HTTP egress policy
+## Application firewall / origin allowlist status
 
-The app's shared HTTP client and service/CDN REST clients enforce the exact configured HTTPS origins before connection and disable automatic redirects and system proxies. RingRTC 307 redirects may only stay on the original HTTPS origin. Generic external web link previews, public diagnostic uploads, and Play billing are disabled; internal sticker/group/call links are preserved. Native libsignal, third-party SDKs, OS services and WebRTC media sockets require independent WAN-denied testing; Java interceptors are not a process firewall.
+The application-level HTTPS origin allowlist (`LanOriginInterceptor`) and the legacy content-proxy hostname allowlist (`ContentProxySelector` / `ContentProxySafetyInterceptor`) are disabled. The shared HTTP clients can now attempt HTTPS requests to origins beyond the configured LAN endpoints; this is not an OS/router firewall change. TLS certificate validation, the local CA trust store, cleartext-HTTP prohibition, link-preview redirect validation, RingRTC same-origin redirect validation, and no-system-proxy defaults remain enabled. The host/LAN firewall and TURN/SFU port rules are outside this Android source repository and are not changed.
 
 ## Full checkout inventory and coverage
 
