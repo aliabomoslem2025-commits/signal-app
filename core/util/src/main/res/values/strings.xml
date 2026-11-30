@@ -8,7 +8,7 @@
 <!-- smartling.instruction_comments_enabled = on -->
 <resources>
     <!-- Link to the Signal install page used in invite flows. -->
-    <string name="install_url" translatable="false">https://signal.org/install</string>
+    <string name="install_url" translatable="false">https://myapp.com/install</string>
     
     <!-- Title of the system share sheet shown when sharing an invite -->
     <string name="Invite__invite_to_signal">Invite to Signal</string>

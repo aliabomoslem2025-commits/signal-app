@@ -33,7 +33,7 @@ class PasskeySetupRepositoryTest {
     /** 2023-11-14T22:13:20Z, which is the date the credential gets labelled with. */
     private const val NOW = 1_700_000_000_000L
     private const val PASSKEY_ID = 4
-    private const val RELYING_PARTY_ID = "login.signal.org"
+    private const val RELYING_PARTY_ID = "login.myapp.com"
     private const val DEFAULT_NAME = "Passkey"
 
     private val MASTER_KEY = MasterKey(ByteArray(32) { (it + 100).toByte() })

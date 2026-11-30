@@ -107,7 +107,7 @@ fun VerifyDisplayScreen(
                 )
               )
             ) {
-              CommunicationActions.openBrowserLink(context, "https://signal.org/redirect/safety-numbers")
+              CommunicationActions.openBrowserLink(context, "https://myapp.com/redirect/safety-numbers")
             }
           ) {
             append(stringResource(CoreUiR.string.LearnMoreTextView_learn_more))

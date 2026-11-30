@@ -29,7 +29,7 @@ import org.signal.appsettings.routes.AppSettingsNavigationEvent
 class InviteViewModelTest {
 
   companion object {
-    private const val DEFAULT_INVITE_TEXT = "Let's switch to Signal: https://signal.org/install"
+    private const val DEFAULT_INVITE_TEXT = "Let's switch to Signal: https://myapp.com/install"
   }
 
   private val testDispatcher = UnconfinedTestDispatcher()

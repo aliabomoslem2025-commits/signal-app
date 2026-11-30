@@ -41,7 +41,7 @@ class LinkifierSpannableExtensionsTest {
 
   @Test
   fun `single url is added with correct range and url`() {
-    val text = "visit https://signal.org for more"
+    val text = "visit https://myapp.com for more"
     val spannable = SpannableString(text)
 
     assertThat(spannable.addDetectedLinks()).isTrue()
@@ -50,17 +50,17 @@ class LinkifierSpannableExtensionsTest {
     assertThat(spans).hasSize(1)
     val span = spans.single()
     assertThat(spannable.getSpanStart(span)).isEqualTo(text.indexOf("https"))
-    assertThat(spannable.getSpanEnd(span)).isEqualTo(text.indexOf("https") + "https://signal.org".length)
-    assertThat(span.url).isEqualTo("https://signal.org")
+    assertThat(spannable.getSpanEnd(span)).isEqualTo(text.indexOf("https") + "https://myapp.com".length)
+    assertThat(span.url).isEqualTo("https://myapp.com")
   }
 
   @Test
   fun `bare domain gets http scheme prefix`() {
-    val spannable = SpannableString("see signal.org today")
+    val spannable = SpannableString("see myapp.com today")
     assertThat(spannable.addDetectedLinks()).isTrue()
 
     val span = spannable.urlSpans().single()
-    assertThat(span.url).isEqualTo("http://signal.org")
+    assertThat(span.url).isEqualTo("http://myapp.com")
   }
 
   @Test
@@ -138,7 +138,7 @@ class LinkifierSpannableExtensionsTest {
 
   @Test
   fun `non-overlapping detection is added even when other URLSpan exists`() {
-    val text = "call mailto and visit https://signal.org now"
+    val text = "call mailto and visit https://myapp.com now"
     val spannable = SpannableString(text)
 
     val mailStart = text.indexOf("mailto")
@@ -148,7 +148,7 @@ class LinkifierSpannableExtensionsTest {
     spannable.addDetectedLinks()
 
     val urls = spannable.urlSpans().map { it.url }.sorted()
-    assertThat(urls).containsExactly("https://signal.org", "mailto:foo@bar.com")
+    assertThat(urls).containsExactly("https://myapp.com", "mailto:foo@bar.com")
   }
 
   private fun SpannableString.urlSpans(): Array<URLSpan> = getSpans(0, length, URLSpan::class.java)

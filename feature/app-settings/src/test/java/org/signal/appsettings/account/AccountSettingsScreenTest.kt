@@ -465,7 +465,7 @@ class AccountSettingsScreenTest {
     composeTestRule.onNodeWithTag(AccountSettingsTestTags.DIALOG_MAX_TOTP_APPS_REACHED).assertIsDisplayed()
     composeTestRule.onNodeWithTag(Dialogs.TEST_TAG_ALERT_DIALOG_DISMISS_BUTTON).performClick()
 
-    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.signal.org/hc/articles/11228705649690"))
+    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.myapp.com/hc/articles/11228705649690"))
     assertThat(interactionEvents).contains(AccountSettingsEvent.DialogDismissed)
   }
 
@@ -476,7 +476,7 @@ class AccountSettingsScreenTest {
     composeTestRule.onNodeWithTag(AccountSettingsTestTags.DIALOG_MAX_TWO_FACTOR_METHODS_REACHED).assertIsDisplayed()
     composeTestRule.onNodeWithTag(Dialogs.TEST_TAG_ALERT_DIALOG_DISMISS_BUTTON).performClick()
 
-    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.signal.org/hc/articles/11228705649690"))
+    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.myapp.com/hc/articles/11228705649690"))
     assertThat(interactionEvents).contains(AccountSettingsEvent.DialogDismissed)
   }
 
@@ -487,7 +487,7 @@ class AccountSettingsScreenTest {
     scrollTo(AccountSettingsTestTags.LINK_SIGNAL_LOGIN_LEARN_MORE)
     clickLink(AccountSettingsTestTags.LINK_SIGNAL_LOGIN_LEARN_MORE)
 
-    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.signal.org/hc/articles/11197884108826"))
+    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.myapp.com/hc/articles/11197884108826"))
   }
 
   @Test
@@ -497,7 +497,7 @@ class AccountSettingsScreenTest {
     scrollTo(AccountSettingsTestTags.LINK_TWO_FACTOR_LEARN_MORE)
     clickLink(AccountSettingsTestTags.LINK_TWO_FACTOR_LEARN_MORE)
 
-    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.signal.org/hc/articles/11228705649690"))
+    assertThat(interactionEvents).contains(AccountSettingsEvent.LearnMoreClicked("https://support.myapp.com/hc/articles/11228705649690"))
   }
 
   @Test

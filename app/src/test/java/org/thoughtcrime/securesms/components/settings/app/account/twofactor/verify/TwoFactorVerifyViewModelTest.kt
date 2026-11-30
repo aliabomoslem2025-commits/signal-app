@@ -48,7 +48,7 @@ class TwoFactorVerifyViewModelTest {
     private const val ASSERTION_JSON = "{\"type\":\"webauthn.get\"}"
 
     private val PASSKEY = PasskeyAssertionParameters(
-      relyingPartyId = "login.signal.org",
+      relyingPartyId = "login.myapp.com",
       challenge = byteArrayOf(1, 2, 3),
       timeoutSeconds = 60,
       allowedCredentialIds = listOf(byteArrayOf(4, 5, 6))

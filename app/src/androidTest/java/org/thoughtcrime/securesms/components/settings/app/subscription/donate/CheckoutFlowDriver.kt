@@ -56,7 +56,7 @@ class CheckoutFlowDriver(
 
   companion object {
     private const val TEST_NAME = "Test McTesterson"
-    private const val TEST_EMAIL = "test@signal.org"
+    private const val TEST_EMAIL = "test@myapp.com"
 
     /** A structurally valid German IBAN (passes mod-97), for the SEPA form. */
     private const val TEST_IBAN = "DE89370400440532013000"

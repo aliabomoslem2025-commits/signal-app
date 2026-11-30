@@ -76,14 +76,14 @@ class LinkifierTest(private val case: Case) {
       Case("plain text with no urls", "just some words, nothing fancy.", emptyList()),
 
       // ----- basic web URLs -----
-      Case("https url", "https://signal.org", listOf(web("https://signal.org"))),
-      Case("http url", "http://signal.org", listOf(web("http://signal.org"))),
-      Case("bare domain gets http prefix", "signal.org", listOf(web("signal.org", url = "http://signal.org"))),
-      Case("www-prefixed url gets http prefix", "www.signal.org", listOf(web("www.signal.org", url = "http://www.signal.org"))),
+      Case("https url", "https://myapp.com", listOf(web("https://myapp.com"))),
+      Case("http url", "http://myapp.com", listOf(web("http://myapp.com"))),
+      Case("bare domain gets http prefix", "myapp.com", listOf(web("myapp.com", url = "http://myapp.com"))),
+      Case("www-prefixed url gets http prefix", "www.myapp.com", listOf(web("www.myapp.com", url = "http://www.myapp.com"))),
       Case("url with path query and fragment", "https://example.com/foo/bar?x=1&y=2#frag", listOf(web("https://example.com/foo/bar?x=1&y=2#frag"))),
       Case("url with port", "http://localhost:8080/path", listOf(web("http://localhost:8080/path"))),
       Case("unicode IDN domain", "https://кц.рф/path", listOf(web("https://кц.рф/path"))),
-      Case("url embedded in sentence", "Check out https://signal.org for details", listOf(web("https://signal.org"))),
+      Case("url embedded in sentence", "Check out https://myapp.com for details", listOf(web("https://myapp.com"))),
 
       // ----- the trailing-hyphen bug fix -----
       Case("trailing hyphen before space is preserved", "see https://example.com/foo- and bar", listOf(web("https://example.com/foo-"))),
@@ -94,14 +94,14 @@ class LinkifierTest(private val case: Case) {
       Case("url ending in dash followed by another url", "https://example.com/foo- https://other.com", listOf(web("https://example.com/foo-"), web("https://other.com"))),
 
       // ----- trailing punctuation trimming -----
-      Case("trailing period is trimmed", "Visit https://signal.org.", listOf(web("https://signal.org"))),
-      Case("trailing comma is trimmed", "https://signal.org, then go", listOf(web("https://signal.org"))),
-      Case("trailing exclamation is trimmed", "https://signal.org!", listOf(web("https://signal.org"))),
-      Case("trailing question mark is trimmed", "Have you tried https://signal.org?", listOf(web("https://signal.org"))),
-      Case("trailing semicolon is trimmed", "Go to https://signal.org; thanks", listOf(web("https://signal.org"))),
-      Case("trailing colon is trimmed", "https://signal.org: nice", listOf(web("https://signal.org"))),
-      Case("multiple trailing punctuation chars are all trimmed", "Wow https://signal.org!!! amazing", listOf(web("https://signal.org"))),
-      Case("trailing slash is preserved", "https://signal.org/ end", listOf(web("https://signal.org/"))),
+      Case("trailing period is trimmed", "Visit https://myapp.com.", listOf(web("https://myapp.com"))),
+      Case("trailing comma is trimmed", "https://myapp.com, then go", listOf(web("https://myapp.com"))),
+      Case("trailing exclamation is trimmed", "https://myapp.com!", listOf(web("https://myapp.com"))),
+      Case("trailing question mark is trimmed", "Have you tried https://myapp.com?", listOf(web("https://myapp.com"))),
+      Case("trailing semicolon is trimmed", "Go to https://myapp.com; thanks", listOf(web("https://myapp.com"))),
+      Case("trailing colon is trimmed", "https://myapp.com: nice", listOf(web("https://myapp.com"))),
+      Case("multiple trailing punctuation chars are all trimmed", "Wow https://myapp.com!!! amazing", listOf(web("https://myapp.com"))),
+      Case("trailing slash is preserved", "https://myapp.com/ end", listOf(web("https://myapp.com/"))),
       Case("trailing underscore is preserved", "https://example.com/path_ tail", listOf(web("https://example.com/path_"))),
       Case("comma in url path is preserved", "Go to https://example.com/a,b/c", listOf(web("https://example.com/a,b/c"))),
       Case("comma in url query is preserved", "Go to https://example.com/search?q=a,b", listOf(web("https://example.com/search?q=a,b"))),
@@ -114,17 +114,17 @@ class LinkifierTest(private val case: Case) {
       Case("apostrophe in bare domain path is preserved", "en.wikipedia.org/wiki/Occam's_razor", listOf(web("en.wikipedia.org/wiki/Occam's_razor", url = "http://en.wikipedia.org/wiki/Occam's_razor"))),
       Case("apostrophe in url query is preserved", "https://example.com/search?q=Occam's", listOf(web("https://example.com/search?q=Occam's"))),
       Case("trailing apostrophe is trimmed", "https://example.com/foo' end", listOf(web("https://example.com/foo"))),
-      Case("single-quoted url does not include the quotes", "'https://signal.org'", listOf(web("https://signal.org"))),
-      Case("possessive after schemed host is not part of the url", "https://signal.org's blog is good", listOf(web("https://signal.org"))),
-      Case("possessive after bare domain is not part of the url", "signal.org's blog is good", listOf(web("signal.org", url = "http://signal.org"))),
-      Case("possessive after www domain is not part of the url", "www.signal.org's blog is good", listOf(web("www.signal.org", url = "http://www.signal.org"))),
+      Case("single-quoted url does not include the quotes", "'https://myapp.com'", listOf(web("https://myapp.com"))),
+      Case("possessive after schemed host is not part of the url", "https://myapp.com's blog is good", listOf(web("https://myapp.com"))),
+      Case("possessive after bare domain is not part of the url", "myapp.com's blog is good", listOf(web("myapp.com", url = "http://myapp.com"))),
+      Case("possessive after www domain is not part of the url", "www.myapp.com's blog is good", listOf(web("www.myapp.com", url = "http://www.myapp.com"))),
 
       // ----- bracket / paren handling -----
-      Case("trailing closing paren without opener is trimmed", "(see https://signal.org)", listOf(web("https://signal.org"))),
+      Case("trailing closing paren without opener is trimmed", "(see https://myapp.com)", listOf(web("https://myapp.com"))),
       Case("trailing closing paren with matching opener inside is preserved", "https://en.wikipedia.org/wiki/Foo_(bar) and more", listOf(web("https://en.wikipedia.org/wiki/Foo_(bar)"))),
-      Case("trailing closing bracket without opener is trimmed", "[https://signal.org]", listOf(web("https://signal.org"))),
-      Case("trailing closing brace without opener is trimmed", "{https://signal.org}", listOf(web("https://signal.org"))),
-      Case("parenthesized url with trailing punctuation has both trimmed", "(see https://signal.org).", listOf(web("https://signal.org"))),
+      Case("trailing closing bracket without opener is trimmed", "[https://myapp.com]", listOf(web("https://myapp.com"))),
+      Case("trailing closing brace without opener is trimmed", "{https://myapp.com}", listOf(web("https://myapp.com"))),
+      Case("parenthesized url with trailing punctuation has both trimmed", "(see https://myapp.com).", listOf(web("https://myapp.com"))),
 
       // ----- multiple URLs in one input -----
       Case("two urls separated by text", "First https://a.com then https://b.com", listOf(web("https://a.com"), web("https://b.com"))),
@@ -146,10 +146,10 @@ class LinkifierTest(private val case: Case) {
       ),
 
       // ----- boundary handling -----
-      Case("explicit-scheme url glued to a leading word is rejected", "foohttps://signal.org", emptyList()),
-      Case("url after newline is matched", "first line\nhttps://signal.org", listOf(web("https://signal.org"))),
-      Case("url after open paren is matched", "(https://signal.org", listOf(web("https://signal.org"))),
-      Case("url after digit-only token keeps boundary", "12345 https://signal.org", listOf(web("https://signal.org"))),
+      Case("explicit-scheme url glued to a leading word is rejected", "foohttps://myapp.com", emptyList()),
+      Case("url after newline is matched", "first line\nhttps://myapp.com", listOf(web("https://myapp.com"))),
+      Case("url after open paren is matched", "(https://myapp.com", listOf(web("https://myapp.com"))),
+      Case("url after digit-only token keeps boundary", "12345 https://myapp.com", listOf(web("https://myapp.com"))),
       Case("email's host half is not also matched as a url", "Hi user@example.com bye", emptyList()),
 
       // ----- false-positive guards -----
@@ -191,7 +191,7 @@ class LinkifierTest(private val case: Case) {
       Case("leading bidi override rejects url", "‬moc.diordna.com next", emptyList()),
       Case("trailing bidi override rejects url", "moc.diordna.com‭ next", emptyList()),
       Case("internal bidi override rejects both halves", "moc.diordna.com‮moc.diordna.com", emptyList()),
-      Case("zero-width space adjacent to url rejects it", "see signal.org​ next", emptyList())
+      Case("zero-width space adjacent to url rejects it", "see myapp.com​ next", emptyList())
     ).map { arrayOf<Any>(it) }
   }
 }

@@ -12,6 +12,7 @@ import org.signal.ringrtc.CallException
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.s3.S3
 import java.io.File
+import java.net.URI
 import java.security.MessageDigest
 import java.util.Base64
 
@@ -31,7 +32,7 @@ object CallingAssets {
       assetGroup = "opus-dred",
       name = "calling-dred_weights-1_6_1-f4aed08a.bin",
       digest = "sdfpdb/u3wiTfBr2s0gx1LJX6jii4tquyax/UBThTGWTEXyOCSKjYmYV+9tKQZcO+Q1B1ReoGSW3VbvzeMGKaQ==",
-      path = "/static/android/calling/deep_plc-dred_weights-1_6_1-f4aed08a.bin",
+      url = "https://updates2.signal.org/static/android/calling/deep_plc-dred_weights-1_6_1-f4aed08a.bin",
       size = 1998208
     )
   )
@@ -87,7 +88,7 @@ object CallingAssets {
           }
         }
 
-        val remoteData = getFromRemote(entry.path)
+        val remoteData = getFromRemote(entry.url)
         if (remoteData != null) {
           if (verify(remoteData, entry)) {
             Log.i(TAG, "Calling asset successfully downloaded: ${entry.name}")
@@ -124,23 +125,24 @@ object CallingAssets {
     }
   }
 
-  private fun getFromRemote(path: String): ByteArray? {
+  private fun getFromRemote(url: String): ByteArray? {
     try {
+      val path = URI(url).path
       S3.getObject(path).use { response ->
         if (!response.isSuccessful) {
-          throw RuntimeException("Failed to download calling asset from $path: HTTP ${response.code}")
+          throw RuntimeException("Failed to download calling asset from $url: HTTP ${response.code}")
         }
         return response.body.bytes()
       }
     } catch (e: IOException) {
-      Log.e(TAG, "Exception while downloading calling asset from $path", e)
+      Log.e(TAG, "Exception while downloading calling asset from $url", e)
       return null
     }
   }
 
   private fun verify(content: ByteArray, entry: ManifestEntry): Boolean {
     if (content.size != entry.size) {
-      Log.w(TAG, "Unexpected size for calling asset ${entry.name}: expected=${entry.size},actual=${content.size}")
+      Log.w(TAG, "Unexpected size for calling asset ${entry.name}: expected=${entry.name},actual=${content.size}")
       return false
     }
     val hash = MessageDigest.getInstance("SHA-512").digest(content)
@@ -167,7 +169,7 @@ object CallingAssets {
     val assetGroup: String,
     val name: String,
     val digest: String,
-    val path: String,
+    val url: String,
     val size: Int
   )
 }

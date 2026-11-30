@@ -22,53 +22,53 @@ class LinkPreviewUtilTest_findValidPreviewUrls {
 
   @Test
   fun contains_a_link() {
-    val links = LinkPreviewUtil.findValidPreviewUrls("https://signal.org")
+    val links = LinkPreviewUtil.findValidPreviewUrls("https://myapp.com")
 
     Assert.assertEquals(1, links.size().toLong())
 
-    Assert.assertTrue(links.containsUrl("https://signal.org"))
+    Assert.assertTrue(links.containsUrl("https://myapp.com"))
   }
 
   @Test
   fun does_not_contain_link() {
-    val links = LinkPreviewUtil.findValidPreviewUrls("https://signal.org")
+    val links = LinkPreviewUtil.findValidPreviewUrls("https://myapp.com")
 
     Assert.assertEquals(1, links.size().toLong())
 
-    Assert.assertFalse(links.containsUrl("https://signal.org/page"))
+    Assert.assertFalse(links.containsUrl("https://myapp.com/page"))
   }
 
   @Test
   fun contains_two_links() {
-    val links = LinkPreviewUtil.findValidPreviewUrls("Links https://signal.org https://android.com")
+    val links = LinkPreviewUtil.findValidPreviewUrls("Links https://myapp.com https://android.com")
 
     Assert.assertEquals(2, links.size().toLong())
 
-    Assert.assertTrue(links.containsUrl("https://signal.org"))
+    Assert.assertTrue(links.containsUrl("https://myapp.com"))
     Assert.assertTrue(links.containsUrl("https://android.com"))
   }
 
   @Test
   fun link_trailing_slash_insensitivity() {
-    val links = LinkPreviewUtil.findValidPreviewUrls("Links https://signal.org/ https://android.com")
+    val links = LinkPreviewUtil.findValidPreviewUrls("Links https://myapp.com/ https://android.com")
 
     Assert.assertEquals(2, links.size().toLong())
 
-    Assert.assertTrue(links.containsUrl("https://signal.org"))
+    Assert.assertTrue(links.containsUrl("https://myapp.com"))
     Assert.assertTrue(links.containsUrl("https://android.com"))
-    Assert.assertTrue(links.containsUrl("https://signal.org/"))
+    Assert.assertTrue(links.containsUrl("https://myapp.com/"))
     Assert.assertTrue(links.containsUrl("https://android.com/"))
   }
 
   @Test
   fun link_trailing_slash_insensitivity_where_last_url_has_trailing_slash() {
-    val links = LinkPreviewUtil.findValidPreviewUrls("Links https://signal.org https://android.com/")
+    val links = LinkPreviewUtil.findValidPreviewUrls("Links https://myapp.com https://android.com/")
 
     Assert.assertEquals(2, links.size().toLong())
 
-    Assert.assertTrue(links.containsUrl("https://signal.org"))
+    Assert.assertTrue(links.containsUrl("https://myapp.com"))
     Assert.assertTrue(links.containsUrl("https://android.com"))
-    Assert.assertTrue(links.containsUrl("https://signal.org/"))
+    Assert.assertTrue(links.containsUrl("https://myapp.com/"))
     Assert.assertTrue(links.containsUrl("https://android.com/"))
   }
 

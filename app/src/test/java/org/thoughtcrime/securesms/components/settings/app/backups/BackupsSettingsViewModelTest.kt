@@ -155,7 +155,7 @@ class BackupsSettingsViewModelTest {
 
     viewModel.onEvent(BackupsSettingsEvent.LearnMoreClicked)
 
-    assertThat(actions).containsExactly(BackupsSettingsAction.OpenSupportArticle("https://support.signal.org/hc/articles/360007059752"))
+    assertThat(actions).containsExactly(BackupsSettingsAction.OpenSupportArticle("https://support.myapp.com/hc/articles/360007059752"))
   }
 
   @Test

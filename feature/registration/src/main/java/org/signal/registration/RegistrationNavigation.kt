@@ -418,7 +418,7 @@ private const val AEP_FOR_REMOTE_BACKUP_RESULT = "aep_for_remote_backup_result"
 private const val TWO_FACTOR_CODE_RESULT = "two_factor_code_result"
 private const val PASSKEY_ASSERTION_RESULT = "passkey_assertion_result"
 
-private const val DO_NOT_SHARE_LOGIN_LEARN_MORE_URL = "https://support.signal.org/hc/articles/9932566320410"
+private const val DO_NOT_SHARE_LOGIN_LEARN_MORE_URL = "https://support.myapp.com/hc/articles/9932566320410"
 
 private const val TAG = "RegistrationNavigation"
 
@@ -583,7 +583,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val url = "https://support.signal.org/hc/en-us/articles/360007320551"
+    val url = "https://support.myapp.com/hc/en-us/articles/360007320551"
     CollectActions(viewModel.actions) { action ->
       when (action) {
         LinkAccountScreenAction.OpenGetHelpArticle -> openUrl(context, url)
@@ -607,7 +607,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val url = "https://support.signal.org/hc/articles/360007320391"
+    val url = "https://support.myapp.com/hc/articles/360007320391"
     CollectActions(viewModel.actions) { action ->
       when (action) {
         MessageSyncScreenAction.OpenLearnMoreArticle -> openUrl(context, url)
@@ -734,7 +734,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
       when (action) {
         SignalLoginPaymentScreenActions.OpenLearnMoreArticle -> openUrl(context, SignalLoginCredentialEntryScreenActions.NEED_HELP_ARTICLE_URL)
 
-        SignalLoginPaymentScreenActions.OpenPaymentUnavailableArticle -> openUrl(context, "https://support.signal.org/hc/articles/11228705649690")
+        SignalLoginPaymentScreenActions.OpenPaymentUnavailableArticle -> openUrl(context, "https://support.myapp.com/hc/articles/11228705649690")
 
         is SignalLoginPaymentScreenActions.LaunchPurchaseFlow -> {
           purchaseScope.launch {
@@ -1047,7 +1047,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
     val context = LocalContext.current
     CollectActions(viewModel.actions) { action ->
       when (action) {
-        AddUsernameScreenActions.OpenLearnMoreArticle -> openUrl(context, "https://support.signal.org/hc/articles/6712070553754")
+        AddUsernameScreenActions.OpenLearnMoreArticle -> openUrl(context, "https://support.myapp.com/hc/articles/6712070553754")
       }
     }
 
@@ -1087,7 +1087,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
     val context = LocalContext.current
     CollectActions(viewModel.actions) { action ->
       when (action) {
-        PinCreationScreenActions.OpenLearnMoreArticle -> openUrl(context, "https://support.signal.org/hc/articles/360007059792")
+        PinCreationScreenActions.OpenLearnMoreArticle -> openUrl(context, "https://support.myapp.com/hc/articles/360007059792")
       }
     }
 
@@ -1280,7 +1280,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
     val state by viewModel.state.collectAsStateWithLifecycle()
     CollectActions(viewModel.actions) { action ->
       when (action) {
-        EnterAepScreenActions.OpenRecoveryKeyHelpArticle -> openUrl(context, "https://support.signal.org/hc/articles/9708267671322")
+        EnterAepScreenActions.OpenRecoveryKeyHelpArticle -> openUrl(context, "https://support.myapp.com/hc/articles/9708267671322")
       }
     }
 

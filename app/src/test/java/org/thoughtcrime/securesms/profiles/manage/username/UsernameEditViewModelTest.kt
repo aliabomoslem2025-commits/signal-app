@@ -384,9 +384,9 @@ class UsernameEditViewModelTest {
     val viewModel = createViewModel()
     val actions = collectActions(viewModel.actions)
 
-    viewModel.onEvent(UsernameEditEvent.LearnMoreClicked("https://support.signal.org"))
+    viewModel.onEvent(UsernameEditEvent.LearnMoreClicked("https://support.myapp.com"))
 
-    assertThat(actions).containsExactly(UsernameEditAction.OpenBrowserLink("https://support.signal.org"))
+    assertThat(actions).containsExactly(UsernameEditAction.OpenBrowserLink("https://support.myapp.com"))
   }
 
   @Test

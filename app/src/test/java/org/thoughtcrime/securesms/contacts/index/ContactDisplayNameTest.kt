@@ -101,7 +101,7 @@ class ContactDisplayNameTest {
   fun `a name standing in for a personal name is sectioned as other`() {
     assertThat(ContactDisplayName.sectionFor("Pacific Plumbing", hasPersonalName = false, hasNickname = false))
       .isEqualTo(ContactDisplayName.SECTION_OTHER)
-    assertThat(ContactDisplayName.sectionFor("paige@signal.org", hasPersonalName = false, hasNickname = false))
+    assertThat(ContactDisplayName.sectionFor("paige@myapp.com", hasPersonalName = false, hasNickname = false))
       .isEqualTo(ContactDisplayName.SECTION_OTHER)
   }
 

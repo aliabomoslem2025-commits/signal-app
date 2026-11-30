@@ -42,7 +42,7 @@ class BackupsSettingsViewModel(
     private val TAG = Log.tag(BackupsSettingsViewModel::class)
 
     private const val KEY_CHECKOUT_LAUNCHED = "checkout_launched"
-    private const val LEARN_MORE_URL = "https://support.signal.org/hc/articles/360007059752"
+    private const val LEARN_MORE_URL = "https://support.myapp.com/hc/articles/360007059752"
   }
 
   private val backupState = repository.observeBackupState(viewModelScope)

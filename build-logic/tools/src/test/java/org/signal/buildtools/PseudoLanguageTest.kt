@@ -58,9 +58,9 @@ class PseudoLanguageTest {
 
   @Test
   fun `format specifiers, escapes and urls are left alone`() {
-    val translated = PseudoLanguage.COMPOUND.translate("""Delete %1${'$'}s and %2${'$'}d others?\nIt\'s 100%% at https://signal.org/donate \u2026""")
+    val translated = PseudoLanguage.COMPOUND.translate("""Delete %1${'$'}s and %2${'$'}d others?\nIt\'s 100%% at https://myapp.com/donate \u2026""")
 
-    listOf("%1\$s", " %2\$d ", "\\n", "\\'", "100%%", "https://signal.org/donate", "\\u2026").forEach {
+    listOf("%1\$s", " %2\$d ", "\\n", "\\'", "100%%", "https://myapp.com/donate", "\\u2026").forEach {
       assertTrue("Expected $it in $translated", translated.contains(it))
     }
   }
@@ -111,9 +111,9 @@ class PseudoLanguageTest {
 
   @Test
   fun `html inside cdata keeps its tags`() {
-    val translated = translateXml("""<string name="a"><![CDATA[Read the <a href="https://signal.org">terms</a>]]></string>""")
+    val translated = translateXml("""<string name="a"><![CDATA[Read the <a href="https://myapp.com">terms</a>]]></string>""")
 
-    assertTrue(translated, translated.contains("""<a href="https://signal.org">ţéŕɱšţ"""))
+    assertTrue(translated, translated.contains("""<a href="https://myapp.com">ţéŕɱšţ"""))
     assertTrue(translated, translated.contains("</a>"))
   }
 

@@ -43,7 +43,7 @@ object Linkifier {
   /**
    * Like [URL_CHAR], but for the authority (host/port/userinfo) portion of a URL, so it stops at the
    * first path/query/fragment delimiter. Apostrophes are excluded here so that a possessive like
-   * `https://signal.org's blog` doesn't drag the `'s` into the host, while still allowing them
+   * `https://myapp.com's blog` doesn't drag the `'s` into the host, while still allowing them
    * within a path (see [URL_CHAR]).
    */
   private const val AUTHORITY_CHAR = "(?:[^$URL_TERMINATOR,;'/?#]|[,;](?!https?://|www\\.))"

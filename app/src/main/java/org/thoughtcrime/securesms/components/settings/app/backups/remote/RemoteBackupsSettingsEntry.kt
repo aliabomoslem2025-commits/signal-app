@@ -217,7 +217,7 @@ private class EntryCallbacks(
   }
 
   override fun onFreeTierBackupSizeLearnMore() {
-    CommunicationActions.openBrowserLink(activity, "https://support.signal.org/hc/articles/9708267671322")
+    CommunicationActions.openBrowserLink(activity, "https://support.myapp.com/hc/articles/9708267671322")
   }
 
   override fun onTransferScanQrCodeClick() {

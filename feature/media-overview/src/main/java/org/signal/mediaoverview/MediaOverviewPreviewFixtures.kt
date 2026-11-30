@@ -103,7 +103,7 @@ object MediaOverviewPreviewFixtures {
           item(10, kind = MediaOverviewItem.Kind.DOCUMENT, fileName = "Agenda.pdf"),
           item(11, kind = MediaOverviewItem.Kind.AUDIO, isOutgoing = true),
           item(12, kind = MediaOverviewItem.Kind.VIDEO),
-          item(13, kind = MediaOverviewItem.Kind.LINK, linkUrl = "https://signal.org/blog")
+          item(13, kind = MediaOverviewItem.Kind.LINK, linkUrl = "https://myapp.com/blog")
         )
       }
       MediaOverviewState.Tab.FILES,

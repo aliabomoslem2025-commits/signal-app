@@ -103,7 +103,7 @@ class InviteScreenTest {
   }
 
   private fun createState(
-    inviteText: String = "Let's switch to Signal: https://signal.org/install"
+    inviteText: String = "Let's switch to Signal: https://myapp.com/install"
   ): InviteState {
     return InviteState(inviteText = inviteText)
   }

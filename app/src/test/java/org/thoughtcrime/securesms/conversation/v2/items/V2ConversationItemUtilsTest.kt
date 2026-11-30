@@ -23,25 +23,25 @@ class V2ConversationItemUtilsTest {
 
   @Test
   fun `linkifyUrlLinks - url in middle of body - linkified`() {
-    val body = SpannableString("see https://signal.org/foo for details")
+    val body = SpannableString("see https://myapp.com/foo for details")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler)
 
-    assertEquals(listOf("https://signal.org/foo"), body.urls())
+    assertEquals(listOf("https://myapp.com/foo"), body.urls())
   }
 
   @Test
   fun `linkifyUrlLinks - url at end of complete body - linkified`() {
-    val body = SpannableString("see https://signal.org/foo")
+    val body = SpannableString("see https://myapp.com/foo")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = false)
 
-    assertEquals(listOf("https://signal.org/foo"), body.urls())
+    assertEquals(listOf("https://myapp.com/foo"), body.urls())
   }
 
   @Test
   fun `linkifyUrlLinks - url at end of truncated body - not linkified`() {
-    val body = SpannableString("see https://signal.org/foo")
+    val body = SpannableString("see https://myapp.com/foo")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = true)
 
@@ -50,25 +50,25 @@ class V2ConversationItemUtilsTest {
 
   @Test
   fun `linkifyUrlLinks - truncated body - only trailing url is skipped`() {
-    val body = SpannableString("https://signal.org/one and https://signal.org/two")
+    val body = SpannableString("https://myapp.com/one and https://myapp.com/two")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = true)
 
-    assertEquals(listOf("https://signal.org/one"), body.urls())
+    assertEquals(listOf("https://myapp.com/one"), body.urls())
   }
 
   @Test
   fun `linkifyUrlLinks - truncated body with trailing text after url - linkified`() {
-    val body = SpannableString("see https://signal.org/foo and more")
+    val body = SpannableString("see https://myapp.com/foo and more")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = true)
 
-    assertEquals(listOf("https://signal.org/foo"), body.urls())
+    assertEquals(listOf("https://myapp.com/foo"), body.urls())
   }
 
   @Test
   fun `linkifyUrlLinks - truncated body cut after trailing punctuation - not linkified`() {
-    val body = SpannableString("see https://signal.org/foo?a=1,")
+    val body = SpannableString("see https://myapp.com/foo?a=1,")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = true)
 
@@ -77,7 +77,7 @@ class V2ConversationItemUtilsTest {
 
   @Test
   fun `linkifyUrlLinks - truncated body cut after unbalanced closing bracket - not linkified`() {
-    val body = SpannableString("see https://signal.org/foo?a=1)")
+    val body = SpannableString("see https://myapp.com/foo?a=1)")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = true)
 
@@ -86,11 +86,11 @@ class V2ConversationItemUtilsTest {
 
   @Test
   fun `linkifyUrlLinks - complete body ending in punctuation after url - linkified`() {
-    val body = SpannableString("see https://signal.org/foo.")
+    val body = SpannableString("see https://myapp.com/foo.")
 
     V2ConversationItemUtils.linkifyUrlLinks(body, true, clickHandler, isBodyTruncated = false)
 
-    assertEquals(listOf("https://signal.org/foo"), body.urls())
+    assertEquals(listOf("https://myapp.com/foo"), body.urls())
   }
 
   private fun SpannableString.urls(): List<String> {

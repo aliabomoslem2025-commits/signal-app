@@ -38,7 +38,7 @@ class MediaTableTest_linkPreviewMedia {
   private val fixtures = GalleryMediaFixtures(recipients)
 
   companion object {
-    private const val LINK_PREVIEWS = """[{"url":"https://signal.org","title":"Signal","description":"","date":0,"attachmentId":null}]"""
+    private const val LINK_PREVIEWS = """[{"url":"https://myapp.com","title":"Signal","description":"","date":0,"attachmentId":null}]"""
 
     @BeforeClass
     @JvmStatic

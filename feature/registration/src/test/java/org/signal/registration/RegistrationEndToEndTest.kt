@@ -116,7 +116,7 @@ class RegistrationEndToEndTest {
     private const val PHONE_NUMBER = "5550123456"
     private const val E164 = "+1$PHONE_NUMBER"
     private const val VERIFICATION_CODE = FakeNetworkController.DEFAULT_VERIFICATION_CODE
-    private const val WEBAUTHN_RELYING_PARTY_ID = "login.signal.org"
+    private const val WEBAUTHN_RELYING_PARTY_ID = "login.myapp.com"
     private const val PIN = "9182"
     private const val USERNAME = "signaluser"
     private const val WAIT_TIMEOUT_MS = 30_000L

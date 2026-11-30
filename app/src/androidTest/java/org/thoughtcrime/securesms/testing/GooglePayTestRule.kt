@@ -44,6 +44,6 @@ class GooglePayTestRule : ExternalResource() {
      * `paymentMethodData.tokenizationData.token` (itself a JSON object with an `id`) when the source is
      * serialized into the setup job, so a relaxed mock that returns an empty body fails before the job runs.
      */
-    const val GOOGLE_PAY_PAYMENT_DATA_JSON = """{"paymentMethodData":{"tokenizationData":{"token":"{\"id\":\"tok_test\"}"}},"email":"test@signal.org"}"""
+    const val GOOGLE_PAY_PAYMENT_DATA_JSON = """{"paymentMethodData":{"tokenizationData":{"token":"{\"id\":\"tok_test\"}"}},"email":"test@myapp.com"}"""
   }
 }

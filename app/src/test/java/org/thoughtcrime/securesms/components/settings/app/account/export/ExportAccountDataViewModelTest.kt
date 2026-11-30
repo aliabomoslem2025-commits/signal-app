@@ -39,7 +39,7 @@ import org.thoughtcrime.securesms.components.settings.app.account.export.ExportA
 class ExportAccountDataViewModelTest {
 
   companion object {
-    private const val LEARN_MORE_URL = "https://support.signal.org/hc/articles/5538911756954"
+    private const val LEARN_MORE_URL = "https://support.myapp.com/hc/articles/5538911756954"
   }
 
   private val testDispatcher = UnconfinedTestDispatcher()

@@ -16,7 +16,7 @@ class InviteLayoutTest : SignalLayoutStressTest() {
   @Test
   fun `default invite text`() = assertPassesLayoutChecks(ignoreTags = userText) {
     InviteScreen(
-      state = InviteState(inviteText = "Let's switch to Signal: https://signal.org/install"),
+      state = InviteState(inviteText = "Let's switch to Signal: https://myapp.com/install"),
       onEvent = {}
     )
   }

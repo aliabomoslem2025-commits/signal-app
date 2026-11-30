@@ -155,21 +155,7 @@ include(":feature:media-keyboard")
 include(":feature:media-viewer")
 include(":feature:media-overview")
 
-// Demo apps
-include(":demo:paging")
-include(":demo:device-transfer")
-include(":demo:donations")
-include(":demo:contacts")
-include(":demo:qr")
-include(":demo:spinner")
-include(":demo:video")
-include(":demo:image-editor")
-include(":demo:debuglogs-viewer")
-include(":demo:registration")
-include(":demo:camera")
-include(":demo:media-keyboard")
-include(":demo:apng")
-include(":demo:list-detail")
+
 
 // Testing/Lint modules
 include(":lintchecks")

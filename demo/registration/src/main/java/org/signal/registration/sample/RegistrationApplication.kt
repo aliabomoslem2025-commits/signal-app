@@ -46,7 +46,7 @@ class RegistrationApplication : Application() {
     private const val SVR2_MRENCLAVE = "97f151f6ed078edbbfd72fa9cae694dcc08353f1f5e8d9ccd79a971b10ffc535"
 
     /** The demo app isn't listed in the relying party's asset links, so passkey ceremonies fail here by design. */
-    private const val WEBAUTHN_RP_ID = "login.signal.org"
+    private const val WEBAUTHN_RP_ID = "login.myapp.com"
 
     lateinit var serviceConfiguration: SignalServiceConfiguration
       private set
@@ -142,15 +142,15 @@ class RegistrationApplication : Application() {
 
   private fun createServiceConfiguration(trustStore: TrustStore): SignalServiceConfiguration {
     return SignalServiceConfiguration(
-      signalServiceUrls = arrayOf(SignalServiceUrl("https://chat.staging.signal.org", trustStore)),
+      signalServiceUrls = arrayOf(SignalServiceUrl("https://chat.staging.myapp.com", trustStore)),
       signalCdnUrlMap = mapOf(
-        0 to arrayOf(SignalCdnUrl("https://cdn-staging.signal.org", trustStore)),
-        2 to arrayOf(SignalCdnUrl("https://cdn2-staging.signal.org", trustStore)),
-        3 to arrayOf(SignalCdnUrl("https://cdn3-staging.signal.org", trustStore))
+        0 to arrayOf(SignalCdnUrl("https://cdn-staging.myapp.com", trustStore)),
+        2 to arrayOf(SignalCdnUrl("https://cdn2-staging.myapp.com", trustStore)),
+        3 to arrayOf(SignalCdnUrl("https://cdn3-staging.myapp.com", trustStore))
       ),
-      signalStorageUrls = arrayOf(SignalStorageUrl("https://storage-staging.signal.org", trustStore)),
-      signalCdsiUrls = arrayOf(SignalCdsiUrl("https://cdsi.staging.signal.org", trustStore)),
-      signalSvr2Urls = arrayOf(SignalSvr2Url("https://svr2.staging.signal.org", trustStore)),
+      signalStorageUrls = arrayOf(SignalStorageUrl("https://storage-staging.myapp.com", trustStore)),
+      signalCdsiUrls = arrayOf(SignalCdsiUrl("https://cdsi.staging.myapp.com", trustStore)),
+      signalSvr2Urls = arrayOf(SignalSvr2Url("https://svr2.staging.myapp.com", trustStore)),
       networkInterceptors = emptyList(),
       dns = Optional.empty(),
       signalProxy = Optional.empty(),

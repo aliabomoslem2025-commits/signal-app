@@ -22,7 +22,7 @@ import org.signal.core.ui.compose.Previews
 import org.signal.passwordmanager.R
 import org.signal.passwordmanager.SignalCredentialManager
 
-private const val LEARN_MORE_URL = "https://support.signal.org/hc/articles/11275337387418/"
+private const val LEARN_MORE_URL = "https://support.myapp.com/hc/articles/11275337387418/"
 
 /**
  * Confirms the user wants to save to their password manager. When [isGooglePasswordManagerDefault] is true, the user is

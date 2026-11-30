@@ -183,13 +183,13 @@ private fun PreviewWithCodeShort() {
     Surface {
       Column {
         QrCodeBadge(
-          data = QrCodeState.Present(QrCodeData.forData("https://signal.org")),
+          data = QrCodeState.Present(QrCodeData.forData("https://myapp.com")),
           colorScheme = UsernameQrCodeColorScheme.Blue,
           username = "parker.42",
           usernameCopyable = false
         )
         QrCodeBadge(
-          data = QrCodeState.Present(QrCodeData.forData("https://signal.org")),
+          data = QrCodeState.Present(QrCodeData.forData("https://myapp.com")),
           colorScheme = UsernameQrCodeColorScheme.Blue,
           username = "parker.42",
           usernameCopyable = true
@@ -206,14 +206,14 @@ private fun PreviewWithCodeLong() {
     Surface {
       Column {
         QrCodeBadge(
-          data = QrCodeState.Present(QrCodeData.forData("https://signal.org")),
+          data = QrCodeState.Present(QrCodeData.forData("https://myapp.com")),
           colorScheme = UsernameQrCodeColorScheme.Blue,
           username = "TheAmazingSpiderMan.42",
           usernameCopyable = false
         )
         Spacer(modifier = Modifier.height(8.dp))
         QrCodeBadge(
-          data = QrCodeState.Present(QrCodeData.forData("https://signal.org")),
+          data = QrCodeState.Present(QrCodeData.forData("https://myapp.com")),
           colorScheme = UsernameQrCodeColorScheme.Blue,
           username = "TheAmazingSpiderMan.42",
           usernameCopyable = true

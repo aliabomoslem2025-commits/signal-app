@@ -115,7 +115,7 @@ class ScrubberTest(private val input: String, private val expected: String) {
           "A email with multiple parts before the @ d...@... and a multipart domain"
         ),
         arrayOf(
-          "An avatar email filename: file:///data/user/0/org.thoughtcrime.securesms/files/avatars/abc@signal.org",
+          "An avatar email filename: file:///data/user/0/org.thoughtcrime.securesms/files/avatars/abc@myapp.com",
           "An avatar email filename: file:///data/user/0/org.thoughtcrime.securesms/files/avatars/a...@..."
         ),
         arrayOf(
@@ -171,12 +171,12 @@ class ScrubberTest(private val input: String, private val expected: String) {
           "***.com:443"
         ),
         arrayOf(
-          "Failed to resolve chat.signal.org using . Continuing.",
-          "Failed to resolve chat.signal.org using . Continuing."
+          "Failed to resolve chat.myapp.com using . Continuing.",
+          "Failed to resolve chat.myapp.com using . Continuing."
         ),
         arrayOf(
-          " Caused by: java.io.IOException: unexpected end of stream on Connection{storage.signal.org:443, proxy=DIRECT hostAddress=storage.signal.org/142.251.32.211:443 cipherSuite=TLS_AES_128_GCM_SHA256 protocol=http/1.1}",
-          " Caused by: java.io.IOException: unexpected end of stream on Connection{storage.signal.org:443, proxy=DIRECT hostAddress=storage.signal.org/...ipv4...:443 cipherSuite=TLS_AES_128_GCM_SHA256 protocol=http/1.1}"
+          " Caused by: java.io.IOException: unexpected end of stream on Connection{storage.myapp.com:443, proxy=DIRECT hostAddress=storage.myapp.com/142.251.32.211:443 cipherSuite=TLS_AES_128_GCM_SHA256 protocol=http/1.1}",
+          " Caused by: java.io.IOException: unexpected end of stream on Connection{storage.myapp.com:443, proxy=DIRECT hostAddress=storage.myapp.com/...ipv4...:443 cipherSuite=TLS_AES_128_GCM_SHA256 protocol=http/1.1}"
         ),
         arrayOf(
           "192.168.1.1",
@@ -255,11 +255,11 @@ class ScrubberTest(private val input: String, private val expected: String) {
           "url with text before https://***.com/*** and stuff afterwards"
         ),
         arrayOf(
-          "https://signal.org/v1/endpoint",
-          "https://signal.org/v1/endpoint"
+          "https://myapp.com/v1/endpoint",
+          "https://myapp.com/v1/endpoint"
         ),
         arrayOf(
-          "https://cdn3.signal.org/v1/endpoint",
+          "https://cdn3.myapp.com/v1/endpoint",
           "https://***.org/***"
         ),
         arrayOf(

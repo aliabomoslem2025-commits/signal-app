@@ -50,7 +50,7 @@ class PasskeySetupViewModelTest {
     private const val NEW_PASSKEY_CREATED_AT = 1_700_000_000_000L
 
     private val CREATION_PARAMETERS = PasskeyCreationParameters(
-      relyingPartyId = "login.signal.org",
+      relyingPartyId = "login.myapp.com",
       relyingPartyName = "Signal",
       userHandle = byteArrayOf(1, 2, 3),
       userName = "2026-09-22",
@@ -108,7 +108,7 @@ class PasskeySetupViewModelTest {
 
     viewModel.onEvent(PasskeySetupEvent.LearnMoreClicked)
 
-    assertThat(actions.last()).isEqualTo(PasskeySetupAction.OpenSupportArticle("https://support.signal.org/hc/articles/11228705649690"))
+    assertThat(actions.last()).isEqualTo(PasskeySetupAction.OpenSupportArticle("https://support.myapp.com/hc/articles/11228705649690"))
   }
 
   @Test

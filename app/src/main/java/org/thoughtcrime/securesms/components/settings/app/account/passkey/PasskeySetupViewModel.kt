@@ -39,7 +39,7 @@ class PasskeySetupViewModel(
   companion object {
     private val TAG = Log.tag(PasskeySetupViewModel::class)
 
-    private const val SUPPORT_URL = "https://support.signal.org/hc/articles/11228705649690"
+    private const val SUPPORT_URL = "https://support.myapp.com/hc/articles/11228705649690"
   }
 
   private val _state = MutableStateFlow(PasskeySetupState())

@@ -526,15 +526,15 @@ tasks.register("resolveStaticIps") {
   doLast {
     val staticIpResolver = StaticIpResolver()
     val content = """
-      service_ips=${staticIpResolver.resolveToBuildConfig("chat.signal.org")}
-      storage_ips=${staticIpResolver.resolveToBuildConfig("storage.signal.org")}
-      cdn_ips=${staticIpResolver.resolveToBuildConfig("cdn.signal.org")}
-      cdn2_ips=${staticIpResolver.resolveToBuildConfig("cdn2.signal.org")}
-      cdn3_ips=${staticIpResolver.resolveToBuildConfig("cdn3.signal.org")}
-      sfu_ips=${staticIpResolver.resolveToBuildConfig("sfu.voip.signal.org")}
-      content_proxy_ips=${staticIpResolver.resolveToBuildConfig("contentproxy.signal.org")}
-      svr2_ips=${staticIpResolver.resolveToBuildConfig("svr2.signal.org")}
-      cdsi_ips=${staticIpResolver.resolveToBuildConfig("cdsi.signal.org")}
+      service_ips=${staticIpResolver.resolveToBuildConfig("chat.myapp.com")}
+      storage_ips=${staticIpResolver.resolveToBuildConfig("storage.myapp.com")}
+      cdn_ips=${staticIpResolver.resolveToBuildConfig("cdn.myapp.com")}
+      cdn2_ips=${staticIpResolver.resolveToBuildConfig("cdn2.myapp.com")}
+      cdn3_ips=${staticIpResolver.resolveToBuildConfig("cdn3.myapp.com")}
+      sfu_ips=${staticIpResolver.resolveToBuildConfig("sfu.voip.myapp.com")}
+      content_proxy_ips=${staticIpResolver.resolveToBuildConfig("contentproxy.myapp.com")}
+      svr2_ips=${staticIpResolver.resolveToBuildConfig("svr2.myapp.com")}
+      cdsi_ips=${staticIpResolver.resolveToBuildConfig("cdsi.myapp.com")}
     """.trimIndent() + "\n"
     File(projectDirFile, "static-ips.properties").writeText(content)
   }

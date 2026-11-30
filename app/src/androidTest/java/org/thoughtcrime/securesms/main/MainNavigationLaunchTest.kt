@@ -253,7 +253,7 @@ class MainNavigationLaunchTest {
 
   @Test
   fun coldLaunch_deepLinkIntent_reachesChatsList() {
-    val intent = deepLinkIntent(Uri.parse("https://signal.org/test-not-a-real-deeplink"))
+    val intent = deepLinkIntent(Uri.parse("https://myapp.com/test-not-a-real-deeplink"))
     launchSync(intent).use { launched ->
       val recorder = launched.recorder
       awaitListFragment(launched, MainListRoute.Chats)

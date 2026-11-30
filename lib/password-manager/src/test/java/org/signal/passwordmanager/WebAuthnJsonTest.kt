@@ -21,7 +21,7 @@ class WebAuthnJsonTest {
   @Test
   fun `creation options serialize to the shape the spec describes`() {
     val options = PublicKeyCredentialCreationOptions(
-      rp = RelyingParty(id = "login.signal.org", name = "Signal"),
+      rp = RelyingParty(id = "login.myapp.com", name = "Signal"),
       user = User(id = "dXNlcg", name = "2026-09-25", displayName = "2026-09-25"),
       challenge = "Y2hhbGxlbmdl",
       pubKeyCredParams = listOf(PublicKeyCredentialParameters(alg = -7), PublicKeyCredentialParameters(alg = -257)),
@@ -30,7 +30,7 @@ class WebAuthnJsonTest {
 
     val expected = """
       {
-        "rp": { "id": "login.signal.org", "name": "Signal" },
+        "rp": { "id": "login.myapp.com", "name": "Signal" },
         "user": { "id": "dXNlcg", "name": "2026-09-25", "displayName": "2026-09-25" },
         "challenge": "Y2hhbGxlbmdl",
         "pubKeyCredParams": [
@@ -54,7 +54,7 @@ class WebAuthnJsonTest {
   fun `request options serialize to the shape the spec describes`() {
     val options = PublicKeyCredentialRequestOptions(
       challenge = "Y2hhbGxlbmdl",
-      rpId = "login.signal.org",
+      rpId = "login.myapp.com",
       timeout = 60_000,
       allowCredentials = listOf(PublicKeyCredentialDescriptor(id = "Y3JlZA"))
     )
@@ -62,7 +62,7 @@ class WebAuthnJsonTest {
     val expected = """
       {
         "challenge": "Y2hhbGxlbmdl",
-        "rpId": "login.signal.org",
+        "rpId": "login.myapp.com",
         "timeout": 60000,
         "allowCredentials": [ { "id": "Y3JlZA", "type": "public-key" } ],
         "userVerification": "required"
