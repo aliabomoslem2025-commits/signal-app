@@ -145,7 +145,7 @@ class IncomingMessageObserver(
     onProxyChanged = {
       // Building the network seeds networkProxyState, so its placeholder can't read as a change.
       AppDependencies.libsignalNetwork
-      val proxyConfig = ProxyConfig.resolve(networkConfiguration, BuildConfig.SIGNAL_URL)
+      val proxyConfig = ProxyConfig.Direct // Same policy as ApplicationDependencyProvider; never restart for a system proxy.
       if (AppDependencies.networkProxyState.currentConfig != proxyConfig) {
         Log.i(TAG, "Proxy config changed, resetting network...")
         AppDependencies.resetNetwork()

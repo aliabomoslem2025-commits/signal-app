@@ -163,3 +163,7 @@ The branch intentionally remains **Draft** until all tests above pass.
 ## Shared HTTP egress policy
 
 The app's shared HTTP client and service/CDN REST clients enforce the exact configured HTTPS origins before connection and disable automatic redirects and system proxies. RingRTC 307 redirects may only stay on the original HTTPS origin. Generic external web link previews, public diagnostic uploads, and Play billing are disabled; internal sticker/group/call links are preserved. Native libsignal, third-party SDKs, OS services and WebRTC media sockets require independent WAN-denied testing; Java interceptors are not a process firewall.
+
+## Full checkout inventory and coverage
+
+Run `python3 scripts/lan_full_audit.py --output "$HOME/lan-source-inventory.json" --gradle-cache` on the offline checkout. Add repeatable `--native-source /path/to/libsignal` and `--artifact /path/to/actual.apk` arguments where available. The inventory scans every tracked entry, initialized submodule, nonignored untracked file and every member of selected archives, reporting unreadable files, unresolved LFS, uninitialized submodules and size limits instead of hiding them. Public hostname strings and network API indicators are candidates for manual review, not confirmed live destinations. The report excludes source lines and URL paths/tokens. The script does not claim runtime verification. Keep the WAN boundary denied.

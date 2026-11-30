@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: ["main"]
   push:
-    branches: ["fix/lan-onboarding-gates"]
+    branches: ["main"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,4 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Inventory remaining cloud dependencies without logging secrets
-        run: python3 scripts/lan_static_inventory.py
+        run: python3 scripts/lan_full_audit.py --output "$RUNNER_TEMP/lan-source-inventory.json"
+      - name: Preserve the complete inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lan-source-inventory
+          path: ${{ runner.temp }}/lan-source-inventory.json
+          if-no-files-found: error
