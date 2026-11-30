@@ -10,8 +10,6 @@ import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.giph.model.ChunkedImageUrl;
-import org.thoughtcrime.securesms.net.ContentProxySafetyInterceptor;
-import org.thoughtcrime.securesms.net.ContentProxySelector;
 
 import java.io.InputStream;
 
@@ -41,9 +39,8 @@ public class ChunkedImageUrlLoader implements ModelLoader<ChunkedImageUrl, Input
 
     public Factory() {
       this.client  = AppDependencies.getOkHttpClient().newBuilder()
-                                     .proxySelector(new ContentProxySelector())
+                                     .proxy(java.net.Proxy.NO_PROXY)
                                      .cache(null)
-                                     .addNetworkInterceptor(new ContentProxySafetyInterceptor())
                                      .addNetworkInterceptor(new PaddedHeadersInterceptor())
                                      .build();
     }

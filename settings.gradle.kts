@@ -15,7 +15,7 @@ val remoteBuildCacheUser: String? = optionalBuildCacheValue("SIGNAL_BUILD_CACHE_
 val remoteBuildCachePassword: String? = optionalBuildCacheValue("SIGNAL_BUILD_CACHE_PASSWORD", "signal.build.cache.password")
 
 buildCache {
-  if (remoteBuildCacheUrl != null) {
+  if (remoteBuildCacheUrl != null && !gradle.startParameter.isOffline) {
     remote<HttpBuildCache> {
       url = uri(remoteBuildCacheUrl)
       isPush = System.getenv("SIGNAL_BUILD_CACHE_PUSH") == "true"
@@ -40,6 +40,21 @@ pluginManagement {
 dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
+    // An explicitly selected LAN AAR must never silently resolve to the public artifact.
+    val lanNativeMavenDir = providers.gradleProperty("lanNativeMavenDir").orNull
+    if (!lanNativeMavenDir.isNullOrBlank()) {
+      val localNativeRepo = rootDir.resolve(lanNativeMavenDir)
+      require(localNativeRepo.isDirectory) { "LAN native Maven repository does not exist: $localNativeRepo" }
+      exclusiveContent {
+        forRepository {
+          maven {
+            name = "LanNativeArtifacts"
+            url = uri(localNativeRepo)
+          }
+        }
+        filter { includeModule("org.signal", "libsignal-android") }
+      }
+    }
     google()
     mavenCentral()
     mavenLocal()

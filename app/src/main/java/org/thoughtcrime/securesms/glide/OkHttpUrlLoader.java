@@ -11,7 +11,6 @@ import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 
 import org.signal.glide.load.OkHttpStreamFetcher;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
-import org.thoughtcrime.securesms.net.ContentProxySelector;
 
 import java.io.InputStream;
 
@@ -47,7 +46,7 @@ public class OkHttpUrlLoader implements ModelLoader<GlideUrl, InputStream> {
         synchronized (Factory.class) {
           if (internalClient == null) {
             internalClient = AppDependencies.getOkHttpClient().newBuilder()
-                                             .proxySelector(new ContentProxySelector())
+                                             .proxy(java.net.Proxy.NO_PROXY)
                                              .build();
           }
         }

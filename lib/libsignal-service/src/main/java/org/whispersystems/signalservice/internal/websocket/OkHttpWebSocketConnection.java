@@ -141,6 +141,9 @@ public class OkHttpWebSocketConnection extends WebSocketListener implements WebS
                                                                      .connectionSpecs(serviceUrl.getConnectionSpecs().orElse(Util.immutableList(ConnectionSpec.RESTRICTED_TLS)))
                                                                      .readTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS)
                                                                      .dns(dns.orElse(Dns.SYSTEM))
+                                                                     .proxy(java.net.Proxy.NO_PROXY)
+                                                                     .followRedirects(false)
+                                                                     .followSslRedirects(false)
                                                                      .connectTimeout(TIMEOUT_SECONDS, TimeUnit.SECONDS);
 
       for (Interceptor interceptor : interceptors) {

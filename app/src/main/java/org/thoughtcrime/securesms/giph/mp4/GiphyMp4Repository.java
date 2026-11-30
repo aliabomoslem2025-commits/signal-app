@@ -9,7 +9,6 @@ import androidx.core.util.Consumer;
 import org.signal.core.util.concurrent.SignalExecutors;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.giph.model.GiphyImage;
-import org.thoughtcrime.securesms.net.ContentProxySelector;
 import org.thoughtcrime.securesms.util.MediaUtil;
 
 import java.io.IOException;
@@ -30,7 +29,7 @@ final class GiphyMp4Repository {
 
   GiphyMp4Repository() {
     this.client = AppDependencies.getOkHttpClient().newBuilder()
-                                 .proxySelector(new ContentProxySelector())
+                                 .proxy(java.net.Proxy.NO_PROXY)
                                  .build();
   }
 
