@@ -15,5 +15,6 @@ import java.io.InputStream;
 public interface TrustStore {
   public InputStream getKeyStoreInputStream();
   public String getKeyStorePassword();
+  default String getKeyStoreType() { return "BKS"; }
 }
 

@@ -9,19 +9,25 @@ import assertk.assertThat
 import assertk.assertions.isEqualTo
 import okio.IOException
 import org.junit.Test
+import org.thoughtcrime.securesms.BuildConfig
 
 @Suppress("ClassName")
 class S3Test_getS3Url {
   @Test
   fun validS3Urls() {
-    assertThat(S3.s3Url("/static/heart.png").toString()).isEqualTo("https://updates2.signal.org/static/heart.png")
-    assertThat(S3.s3Url("/static/heart.png?weee=1").toString()).isEqualTo("https://updates2.signal.org/static/heart.png%3Fweee=1")
-    assertThat(S3.s3Url("/@signal.org").toString()).isEqualTo("https://updates2.signal.org/@signal.org")
+    assertThat(S3.s3Url("/static/heart.png").toString()).isEqualTo("${BuildConfig.SIGNAL_CDN_URL}/static/heart.png")
+    assertThat(S3.s3Url("/static/heart.png?weee=1").toString()).isEqualTo("${BuildConfig.SIGNAL_CDN_URL}/static/heart.png%3Fweee=1")
+    assertThat(S3.s3Url("/@signal.org").toString()).isEqualTo("${BuildConfig.SIGNAL_CDN_URL}/@signal.org")
   }
 
   @Test(expected = IOException::class)
   fun invalid() {
     S3.s3Url("@signal.org")
+  }
+
+  @Test(expected = IOException::class)
+  fun invalidNetworkPath() {
+    S3.s3Url("//external.example/path")
   }
 
   @Test(expected = IOException::class)

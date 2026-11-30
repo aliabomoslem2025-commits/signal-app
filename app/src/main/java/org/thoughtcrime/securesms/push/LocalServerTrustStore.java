@@ -51,6 +51,11 @@ public final class LocalServerTrustStore implements TrustStore {
   }
 
   @Override
+  public String getKeyStoreType() {
+    return "PKCS12";
+  }
+
+  @Override
   public String getKeyStorePassword() {
     return "lan-bundled-ca";
   }

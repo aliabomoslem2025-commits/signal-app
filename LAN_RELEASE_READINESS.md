@@ -149,3 +149,11 @@ to an isolated LAN with WAN blocked:
   without test vectors and external security review is unsafe.
 
 The branch intentionally remains **Draft** until all tests above pass.
+
+## LAN transport hardening follow-up
+
+- Every Android environment flavor inherits configured LAN URLs and public crypto roots; website self-updates are disabled. Install signed updates locally.
+- Static and dynamic S3 objects, including optional RingRTC DRED weights, now use the configured CDN0 origin. Mirror the required `/static` and `/dynamic` objects on that origin; missing objects are not downloaded from Signal. SHA-512 calling asset checks are unchanged.
+- Java HTTP trust-store loaders distinguish PKCS12 LAN trust from legacy BKS. S3 uses only the LAN CA, does not follow redirects, and bypasses system proxies. ntfy also rejects redirects and bypasses system proxies.
+- **Native transport remains a release blocker:** the app constructs `Network(BuildConfig.LIBSIGNAL_NET_ENV, ...)`, and authenticated/unauthenticated `LibSignalChatConnection` uses it. A matching LAN-configured libsignal native build is required; changing Java URLs alone does not configure native chat, CDSI, SVR or key transparency. Verify the actual native artifacts installed on the build host. Do not treat these changes as proof of an offline working APK.
+- Full source inventory is available via `python3 scripts/lan_static_inventory.py`. It reports references, not observed traffic. WAN-denied device testing is still mandatory.

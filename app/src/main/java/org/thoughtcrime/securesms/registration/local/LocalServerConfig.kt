@@ -50,6 +50,10 @@ class LocalServerConfig private constructor(
         require(uri.scheme.equals("https", ignoreCase = true) && !uri.host.isNullOrBlank() && uri.rawUserInfo == null && uri.rawQuery == null && uri.rawFragment == null) {
           "LAN endpoint $name must be an absolute HTTPS URL without credentials"
         }
+        val host = uri.host.lowercase(java.util.Locale.ROOT).trimEnd('.')
+        require(listOf("signal.org", "signal.me", "signal.art", "signal.link", "signal.app", "signalcaptchas.org").none { host == it || host.endsWith(".$it") }) {
+          "LAN endpoint $name cannot use a public Signal service"
+        }
         return rawEndpoint
       }
       return LocalServerConfig(

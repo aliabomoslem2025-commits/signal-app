@@ -11,6 +11,7 @@ import org.signal.core.util.Hex
 import org.signal.core.util.JsonUtils
 import org.signal.core.util.logging.Log
 import org.signal.network.exceptions.NonSuccessfulResponseCodeException
+import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.util.EncryptedStreamUtils
 import org.whispersystems.signalservice.internal.ServiceResponse
@@ -35,7 +36,13 @@ import java.util.regex.Pattern
 object S3 {
   private val TAG = Log.tag(S3::class.java)
 
-  private val okHttpClient by lazy { AppDependencies.signalOkHttpClient }
+  private val okHttpClient by lazy {
+    AppDependencies.signalOkHttpClient.newBuilder()
+      .proxy(java.net.Proxy.NO_PROXY)
+      .followRedirects(false)
+      .followSslRedirects(false)
+      .build()
+  }
 
   const val DYNAMIC_PATH = "/dynamic"
   const val STATIC_PATH = "/static"
@@ -240,7 +247,9 @@ object S3 {
   @VisibleForTesting
   fun s3Url(path: String): URL {
     try {
-      return URI("https", "updates2.signal.org", path, null).toURL()
+      val origin = URI(BuildConfig.SIGNAL_CDN_URL)
+      if (!path.startsWith("/") || path.startsWith("//")) throw IOException("Expected absolute resource path")
+      return URI(origin.scheme, null, origin.host, origin.port, origin.path.trimEnd('/') + path, null, null).toURL()
     } catch (e: URISyntaxException) {
       throw IOException(e)
     }

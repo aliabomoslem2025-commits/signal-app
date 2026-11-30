@@ -91,10 +91,10 @@ public class BlacklistingTrustManager implements X509TrustManager {
 
   public static TrustManager[] createFor(TrustStore trustStore) {
     try {
-      InputStream keyStoreInputStream = trustStore.getKeyStoreInputStream();
-      KeyStore    keyStore            = KeyStore.getInstance("BKS");
-
-      keyStore.load(keyStoreInputStream, trustStore.getKeyStorePassword().toCharArray());
+      KeyStore keyStore = KeyStore.getInstance(trustStore.getKeyStoreType());
+      try (InputStream keyStoreInputStream = trustStore.getKeyStoreInputStream()) {
+        keyStore.load(keyStoreInputStream, trustStore.getKeyStorePassword().toCharArray());
+      }
 
       TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("X509");
       trustManagerFactory.init(keyStore);

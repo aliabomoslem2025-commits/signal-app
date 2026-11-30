@@ -19,7 +19,7 @@ patterns = {
 }
 
 files = subprocess.check_output(
-    ["git", "ls-files", "--", "*.java", "*.kt", "*.kts", "*.xml", "*.toml", "*.properties"],
+    ["git", "ls-files", "--", "*.java", "*.kt", "*.kts", "*.xml", "*.toml", "*.properties", "*.json", "*.proto", "*.rs", "*.cpp", "*.c", "*.h"],
     cwd=root, text=True
 ).splitlines()
 exclude = ("/test/", "/androidTest/", "src/test/", "benchmark", "screenshots/", ".github/")
@@ -38,8 +38,6 @@ for category, raw in patterns.items():
         if count:
             found[rel] = count
     print(f"\n== {category} : {len(found)} files ==")
-    for path, count in sorted(found.items(), key=lambda item: (-item[1], item[0]))[:55]:
+    for path, count in sorted(found.items(), key=lambda item: (-item[1], item[0])):
         print(f"  {path} ({count} refs)")
-    if len(found) > 55:
-        print(f"  ... {len(found)-55} further files")
 print("\nFindings are an inventory, not a statement that every reference makes a public network request.")
