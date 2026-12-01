@@ -26,14 +26,13 @@ security = settings.get("security", {})
 check(security.get("requireHttps") is True and security.get("validateCertificates") is True and security.get("allowCleartext") is False, "HTTPS / certificate verification must be enabled")
 services = settings.get("services", {})
 required = ["signalApi", "localAuthApi", "ntfy", "cdn0", "cdn2", "cdn3", "storage", "cdsi", "svr2", "callingSfu", "tus"]
-for service in required:
+for service in sorted(set(required) | set(services)):
     url = services.get(service, "")
     parts = urlsplit(url)
     host = (parts.hostname or "").lower().rstrip(".")
-    blocked = ("signal.org", "signal.me", "signal.art", "signal.link", "signal.app", "signalcaptchas.org")
     check(parts.scheme == "https" and bool(host) and parts.username is None and parts.password is None and not parts.query and not parts.fragment,
           f"{service} must be HTTPS and not contain embedded credentials, query or fragment")
-    check(not any(host == suffix or host.endswith("." + suffix) for suffix in blocked), f"{service} points to a public Signal host")
+    check(host == "myapp.com" or host.endswith(".myapp.com"), f"{service} must use myapp.com or its subdomains")
 for name in ("publisherToken", "adminToken", "internalToken", "secretKey", "privateKey"):
     check(name not in str(settings), f"Do not embed {name} in an APK")
 

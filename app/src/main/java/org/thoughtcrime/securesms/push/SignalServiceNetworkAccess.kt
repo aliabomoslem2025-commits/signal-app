@@ -35,7 +35,7 @@ class SignalServiceNetworkAccess(context: Context) {
   companion object {
     private val TAG = Log.tag(SignalServiceNetworkAccess::class.java)
 
-    /** Only the device/admin's trusted LAN resolver may resolve *.lan hosts. */
+    /** Only the device/admin's trusted LAN resolver may resolve myapp.com service hosts. */
     @JvmField
     val DNS: Dns = Dns.SYSTEM
   }

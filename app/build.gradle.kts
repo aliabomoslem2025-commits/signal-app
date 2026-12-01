@@ -36,6 +36,18 @@ val lanServices = lanDocument["services"] as Map<*, *>
 val lanSecurity = lanDocument["security"] as Map<*, *>
 val lanCrypto = lanDocument["crypto"] as Map<*, *>
 fun lanService(key: String): String = (lanServices[key] as String).trim().trimEnd('/')
+// Validate configured service DNS names before any variant is compiled.
+// This is configuration validation, not an HTTP request interceptor.
+lanServices.keys.forEach { key ->
+  require(key is String) { "Invalid service configuration key" }
+  val uri = URI(lanService(key))
+  val host = uri.host?.lowercase(Locale.ROOT)?.trimEnd('.') ?: ""
+  require(uri.scheme.equals("https", ignoreCase = true) && uri.rawUserInfo == null &&
+    uri.rawQuery == null && uri.rawFragment == null &&
+    (host == "myapp.com" || host.endsWith(".myapp.com"))) {
+    "Service $key must use an HTTPS myapp.com DNS name"
+  }
+}
 fun lanCryptoValue(key: String): String = (lanCrypto[key] as? String).orEmpty()
 fun lanQuoted(value: String): String = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
 fun isValidLanTrustRoot(value: Any?): Boolean {

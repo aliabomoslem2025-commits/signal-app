@@ -53,10 +53,9 @@ def main() -> None:
         if (parts.scheme != "https" or not parts.hostname or parts.username or
                 parts.password or parts.query or parts.fragment or parts.path not in ("", "/")):
             raise SystemExit(f"{name}: a complete HTTPS origin without credentials is required")
-        if (parts.hostname.endswith((".example", ".example.invalid", ".invalid")) or
-                parts.hostname in ("localhost", "127.0.0.1") or
-                "example" in parts.hostname):
-            raise SystemExit(f"{name}: placeholder and loopback URLs are forbidden in production")
+        host = parts.hostname.lower().rstrip(".")
+        if host != "myapp.com" and not host.endswith(".myapp.com"):
+            raise SystemExit(f"{name}: must use myapp.com or its subdomains")
         normalized[name] = value.rstrip("/")
 
     missing_crypto = [field for field in CRYPTO_FIELDS if not isinstance(crypto.get(field), str) or len(crypto[field]) < 20]
