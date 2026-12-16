@@ -255,7 +255,7 @@ object DateUtils : android.text.format.DateUtils() {
     } else {
       "MMM d, yyyy hh:mm:ss a zzz".localizeTemplate(locale)
     }
-    return SimpleDateFormat(dateFormatPattern, locale)
+    return if (locale.language == "fa") DisplayCalendar.formatter(dateFormatPattern, locale) else SimpleDateFormat(dateFormatPattern, locale)
   }
 
   @JvmStatic
@@ -352,9 +352,9 @@ object DateUtils : android.text.format.DateUtils() {
   @SuppressLint("ObsoleteSdkInt", "NewApi")
   fun parseIso8601(date: String?): Long {
     val format: SimpleDateFormat = if (Build.VERSION.SDK_INT == 0 || Build.VERSION.SDK_INT >= 24) {
-      "yyyy-MM-dd'T'HH:mm:ssX".toSimpleDateFormat(Locale.getDefault())
+      "yyyy-MM-dd'T'HH:mm:ssX".toSimpleDateFormat(Locale.US)
     } else {
-      "yyyy-MM-dd'T'HH:mm:ssZ".toSimpleDateFormat(Locale.getDefault())
+      "yyyy-MM-dd'T'HH:mm:ssZ".toSimpleDateFormat(Locale.US)
     }
 
     return if (date.isNullOrBlank()) {
@@ -422,6 +422,9 @@ object DateUtils : android.text.format.DateUtils() {
   }
 
   private fun Long.toDateString(template: String, locale: Locale): String {
+    if (locale.language == "fa") {
+      return DisplayCalendar.format(template.localizeTemplate(locale), locale, Date(this), java.util.TimeZone.getDefault())
+    }
     return template
       .localizeTemplate(locale)
       .toSimpleDateFormat(locale)
