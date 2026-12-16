@@ -8,7 +8,6 @@ import java.io.IOException
 import java.net.Proxy
 import java.net.URL
 import java.nio.charset.StandardCharsets
-import java.security.KeyStore
 import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManagerFactory
@@ -16,9 +15,7 @@ import javax.net.ssl.TrustManagerFactory
 /** Direct private HTTPS only; redirects and proxy/public fallbacks are disabled. */
 class LanHttpClient(context: Context) {
   private val socketFactory = run {
-    val source = LocalServerTrustStore(context.applicationContext)
-    val store = KeyStore.getInstance("PKCS12")
-    source.keyStoreInputStream.use { store.load(it, source.keyStorePassword.toCharArray()) }
+    val store = LocalServerTrustStore(context.applicationContext).loadForTrustManager()
     val managers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
     SSLContext.getInstance("TLS").apply { init(null, managers.trustManagers, null) }.socketFactory
   }

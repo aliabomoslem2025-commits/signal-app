@@ -82,11 +82,86 @@ public final class LocalServerTrustStore implements TrustStore {
 
   @Override
   public String getKeyStoreType() {
-    return "PKCS12";
+    return "BKS";
   }
 
   @Override
   public String getKeyStorePassword() {
     return "lan-bundled-ca";
   }
+
+  @Override
+  public java.security.KeyStore loadForTrustManager() {
+    try {
+      final String pem =
+          org.thoughtcrime.securesms.registration.local
+              .LocalServerConfig.Companion
+              .load(context)
+              .getTrustedCaPem();
+
+      if (pem == null ||
+          !pem.contains("-----BEGIN CERTIFICATE-----")) {
+        throw new IllegalStateException(
+            "Configured LAN CA certificate is missing"
+        );
+      }
+
+      final java.security.cert.CertificateFactory factory =
+          java.security.cert.CertificateFactory.getInstance("X.509");
+
+      final java.util.Collection<
+          ? extends java.security.cert.Certificate
+      > certificates = factory.generateCertificates(
+          new java.io.ByteArrayInputStream(
+              pem.getBytes(
+                  java.nio.charset.StandardCharsets.US_ASCII
+              )
+          )
+      );
+
+      if (certificates.isEmpty()) {
+        throw new IllegalStateException("Empty LAN CA certificate list");
+      }
+
+      final java.security.KeyStore keyStore =
+          java.security.KeyStore.getInstance("BKS");
+
+      keyStore.load(null, getKeyStorePassword().toCharArray());
+
+      int index = 0;
+
+      for (java.security.cert.Certificate certificate : certificates) {
+
+        if (!(certificate instanceof
+              java.security.cert.X509Certificate)) {
+          throw new IllegalStateException(
+              "LAN certificate must be X.509"
+          );
+        }
+
+        keyStore.setCertificateEntry(
+            "lan-ca-" + index++,
+            certificate
+        );
+      }
+
+      if (keyStore.size() == 0) {
+        throw new IllegalStateException("Empty LAN KeyStore");
+      }
+
+      android.util.Log.i(
+          "LanTrustStoreV8",
+          "In-memory LAN trust anchors loaded: " + keyStore.size()
+      );
+
+      return keyStore;
+
+    } catch (Exception error) {
+      throw new IllegalStateException(
+          "Unable to initialize LAN trust anchors",
+          error
+      );
+    }
+  }
+
 }

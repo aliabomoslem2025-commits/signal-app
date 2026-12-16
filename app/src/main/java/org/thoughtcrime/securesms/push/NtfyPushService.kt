@@ -27,7 +27,6 @@ import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.registration.local.LocalServerConfig
 import java.io.IOException
 import java.net.URL
-import java.security.KeyStore
 import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManagerFactory
@@ -132,9 +131,7 @@ class NtfyPushService : SafeForegroundService() {
   }
 
   private fun configureTrust(conn: HttpsURLConnection) {
-    val trustStore = LocalServerTrustStore(this)
-    val store = KeyStore.getInstance("PKCS12")
-    trustStore.keyStoreInputStream.use { store.load(it, trustStore.keyStorePassword.toCharArray()) }
+    val store = LocalServerTrustStore(this).loadForTrustManager()
     val managers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
     conn.sslSocketFactory = SSLContext.getInstance("TLS").apply { init(null, managers.trustManagers, null) }.socketFactory
     // The default platform hostname verifier remains unchanged.

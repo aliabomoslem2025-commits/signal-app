@@ -12,7 +12,6 @@ import org.signal.core.util.Hex;
 import org.signal.network.config.TrustStore;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.math.BigInteger;
 import java.security.KeyStore;
 import java.security.KeyStoreException;
@@ -91,16 +90,27 @@ public class BlacklistingTrustManager implements X509TrustManager {
 
   public static TrustManager[] createFor(TrustStore trustStore) {
     try {
-      KeyStore keyStore = KeyStore.getInstance(trustStore.getKeyStoreType());
-      try (InputStream keyStoreInputStream = trustStore.getKeyStoreInputStream()) {
-        keyStore.load(keyStoreInputStream, trustStore.getKeyStorePassword().toCharArray());
+      KeyStore keyStore = trustStore.loadForTrustManager();
+
+      if (keyStore == null || keyStore.size() == 0) {
+        throw new KeyStoreException("Empty configured trust store");
       }
 
-      TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("X509");
+      TrustManagerFactory trustManagerFactory =
+          TrustManagerFactory.getInstance("X509");
+
       trustManagerFactory.init(keyStore);
 
-      return new TrustManager[] { BlacklistingTrustManager.createFor(trustManagerFactory.getTrustManagers()) };
-    } catch (KeyStoreException | CertificateException | IOException | NoSuchAlgorithmException e) {
+      return new TrustManager[] {
+          BlacklistingTrustManager.createFor(
+              trustManagerFactory.getTrustManagers()
+          )
+      };
+
+    } catch (KeyStoreException |
+             CertificateException |
+             IOException |
+             NoSuchAlgorithmException e) {
       throw new AssertionError(e);
     }
   }

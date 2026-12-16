@@ -117,6 +117,7 @@ import org.signal.registration.screens.phonenumber.PhoneNumberEntryViewModel
 import org.signal.registration.screens.phonenumber.PhoneNumberScreen
 import org.signal.registration.screens.pincreation.PinCreationScreen
 import org.signal.registration.screens.pincreation.PinCreationScreenActions
+import org.signal.registration.screens.pincreation.PinCreationScreenEvents
 import org.signal.registration.screens.pincreation.PinCreationViewModel
 import org.signal.registration.screens.pinentry.PinEntryForRegistrationLockViewModel
 import org.signal.registration.screens.pinentry.PinEntryForSmsBypassViewModel
@@ -1083,6 +1084,14 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
         parentEventEmitter = registrationViewModel::onEvent
       )
     }
+    // LAN registrations use the local password and the existing PIN opt-out flow.
+    if (registrationRepository.isLocalAuthEnabled()) {
+      LaunchedEffect(viewModel) {
+        viewModel.onEvent(PinCreationScreenEvents.OptOut)
+      }
+      return@entry
+    }
+
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     CollectActions(viewModel.actions) { action ->

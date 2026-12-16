@@ -550,7 +550,8 @@ class PhoneNumberEntryViewModel(
   ): PhoneNumberEntryState {
     var state = inputState.copy()
 
-    if (repository.isLocalAuthEnabled() && state.sessionMetadata?.id?.startsWith("LOCAL1.") != true) {
+    // A previous LAN challenge may have expired or been revoked by device re-enrollment.
+    if (repository.isLocalAuthEnabled()) {
       state = state.copy(sessionMetadata = null, smsVerificationCodeRequest = null)
     }
 
