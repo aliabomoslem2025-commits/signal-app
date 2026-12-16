@@ -133,6 +133,10 @@
             android:theme="@style/TextSecure.DarkNoActionBar" />
 
         <activity
+            android:name=".registration.local.OrgActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".registration.local.LocalServerSettingsActivity"
             android:exported="false" />
 

@@ -684,6 +684,15 @@ private fun CallDropdownItems(callFilter: CallLogFilter, callback: MainToolbarCa
 
 @Composable
 private fun ChatDropdownItems(state: MainToolbarState, callback: MainToolbarCallback, onOptionSelected: () -> Unit) {
+  val context = androidx.compose.ui.platform.LocalContext.current
+  DropdownMenus.Item(
+    leadingIconResId = R.drawable.symbol_group_24,
+    text = { Text(text = "گروه‌ها و کانال‌های سازمانی") },
+    onClick = {
+      onOptionSelected()
+      context.startActivity(android.content.Intent(context, org.thoughtcrime.securesms.registration.local.OrgActivity::class.java))
+    }
+  )
   DropdownMenus.Item(
     leadingIconResId = R.drawable.symbol_group_24,
     text = {

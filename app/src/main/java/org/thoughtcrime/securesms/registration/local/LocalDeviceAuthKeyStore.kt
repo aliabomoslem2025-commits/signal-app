@@ -45,6 +45,8 @@ class LocalDeviceAuthKeyStore(private val context: Context) {
     return "-----BEGIN PUBLIC KEY-----\n$bytes\n-----END PUBLIC KEY-----"
   }
 
+  fun signOrganization(payload: String): String = sign("signal-org-v1\n$payload")
+
   private fun sign(message: String): String {
     val signature = Signature.getInstance("SHA256withECDSA")
     signature.initSign(getOrCreateKeyPair().private)

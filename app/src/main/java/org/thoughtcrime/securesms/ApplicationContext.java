@@ -275,6 +275,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
   @Override
   public void onForeground() {
+    org.thoughtcrime.securesms.registration.local.OrgPresence.start(this);
     long startTime = System.currentTimeMillis();
     Log.i(TAG, "App is now visible. Battery: " + DeviceProperties.getBatteryLevel(this) + "% (charging: " + DeviceProperties.isCharging(this) + ")");
 
@@ -325,6 +326,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
   @Override
   public void onBackground() {
+    org.thoughtcrime.securesms.registration.local.OrgPresence.stop();
     Log.i(TAG, "App is no longer visible.");
     BatterySnapshotTracker.emit(this, "background");
     KeyCachingService.onAppBackgrounded(this);

@@ -117,6 +117,11 @@ class LocalDeviceAuthClient(context: Context) {
       ?: throw IllegalArgumentException("Local authorization challenge is malformed or expired")
   }
 
+  internal fun org(payload: JSONObject): JSONObject {
+    val signed = payload.put("androidId", enrollmentKey.androidId()).toString()
+    return post("/v1/local-auth/org", JSONObject().put("payload", signed).put("signature", enrollmentKey.signOrganization(signed)))
+  }
+
   private fun post(path: String, body: JSONObject): JSONObject {
     val url = URL(config.localAuthApiUrl + path)
     require(url.protocol.equals("https", true)) { "Local authentication must use HTTPS" }
@@ -131,6 +136,7 @@ class LocalDeviceAuthClient(context: Context) {
       val trustManagers = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
       val tls = SSLContext.getInstance("TLS").apply { init(null, trustManagers.trustManagers, null) }
       sslSocketFactory = tls.socketFactory
+      instanceFollowRedirects = false
       requestMethod = "POST"
       connectTimeout = 8000
       readTimeout = 8000
