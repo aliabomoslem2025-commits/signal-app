@@ -19,6 +19,7 @@ class LocalServerConfig private constructor(
   val svr2Url: String,
   val callingSfuUrl: String,
   val tusUrl: String,
+  val serviceUrls: Set<String>,
   val trustedCaPem: String
 ) {
   val localAuthOnly: Boolean get() = true
@@ -66,6 +67,7 @@ class LocalServerConfig private constructor(
         svr2Url = endpoint("svr2"),
         callingSfuUrl = endpoint("callingSfu"),
         tusUrl = endpoint("tus"),
+        serviceUrls = urls.keys().asSequence().map { endpoint(it) }.toSet(),
         trustedCaPem = security.optString("trustedCaPem").trim()
       )
     }

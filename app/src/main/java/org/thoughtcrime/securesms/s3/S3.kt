@@ -11,6 +11,7 @@ import org.signal.core.util.Hex
 import org.signal.core.util.JsonUtils
 import org.signal.core.util.logging.Log
 import org.signal.network.exceptions.NonSuccessfulResponseCodeException
+import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.util.EncryptedStreamUtils
 import org.whispersystems.signalservice.internal.ServiceResponse
@@ -240,7 +241,9 @@ object S3 {
   @VisibleForTesting
   fun s3Url(path: String): URL {
     try {
-      return URI("https", "updates2.signal.org", path, null).toURL()
+      if (!path.startsWith("/") || path.startsWith("//")) throw IOException("Expected an absolute local asset path")
+      val base = URI(BuildConfig.SIGNAL_CDN_URL)
+      return URI(base.scheme, null, base.host, base.port, base.path.orEmpty().trimEnd('/') + path, null, null).toURL()
     } catch (e: URISyntaxException) {
       throw IOException(e)
     }

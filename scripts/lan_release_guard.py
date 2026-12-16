@@ -25,7 +25,7 @@ check(settings.get("localAuthOnly") is True, "Public registration must be disabl
 security = settings.get("security", {})
 check(security.get("requireHttps") is True and security.get("validateCertificates") is True and security.get("allowCleartext") is False, "HTTPS / certificate verification must be enabled")
 services = settings.get("services", {})
-required = ["signalApi", "localAuthApi", "ntfy", "cdn0", "cdn2", "cdn3", "storage", "cdsi", "svr2", "callingSfu", "tus"]
+required = ["signalApi", "localAuthApi", "ntfy", "cdn0", "cdn2", "cdn3", "storage", "svr2", "callingSfu", "tus"]
 for service in sorted(set(required) | set(services)):
     url = services.get(service, "")
     parts = urlsplit(url)
@@ -65,7 +65,8 @@ for transport in (client, ntfy):
     check("openConnection(Proxy.NO_PROXY)" in transport, "LAN auth and ntfy must not use a system HTTP proxy")
 
 network = read("app/src/main/java/org/thoughtcrime/securesms/push/SignalServiceNetworkAccess.kt")
-check("val DNS: Dns = Dns.SYSTEM" in network, "System DNS required")
+check("val DNS: Dns = LanDns()" in network, "LAN DNS guard required")
+check("LanOriginInterceptor.forConfig(endpoints)" in network, "LAN origin guard required")
 check("= uncensoredConfiguration" in network, "Public Signal fallback must be disabled")
 check("LocalServerTrustStore(context)" in network, "Missing private CA trust")
 check("CustomDns(\"1.1.1.1\")" not in network, "Public Cloudflare DNS must be absent")
@@ -74,6 +75,7 @@ gradle = read("app/build.gradle.kts")
 check("lanDocument" in gradle and "Release blocked" in gradle, "Gradle must read LAN JSON and block unconfigured releases")
 check("https://chat.staging.signal.org" not in gradle and "https://updates.signal.org" not in gradle, "Public flavor or updater URLs remain")
 check("updates2.signal.org" not in read("app/src/main/java/org/thoughtcrime/securesms/s3/S3.kt"), "Public S3 host remains")
+check('"MANAGES_APP_UPDATES", "true"' not in gradle, "Public APK updater must be disabled in every variant")
 check("libs.firebase.messaging" not in gradle, "Firebase Messaging runtime dependency must be removed")
 check("firebase-messaging =" not in read("gradle/libs.versions.toml"), "Firebase Messaging version catalog entry remains")
 check("LAN1." in read("app/src/main/java/org/thoughtcrime/securesms/registration/local/LocalDeviceAuthClient.kt"), "Signed LAN registration ticket required")

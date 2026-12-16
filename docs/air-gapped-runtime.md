@@ -1,0 +1,7 @@
+# Air-gapped Android deployment
+
+All variants use the administrator's server-config.json and private CA. Managed OkHttp clients reject unconfigured origins before connecting, disable redirects and use LAN-only DNS results. Static assets use the configured CDN0; mirror needed assets locally or let unavailable optional assets fail locally. Automatic APK updates are disabled; distribute signed APKs through an administrator-controlled offline process.
+
+Build with a pre-provisioned Gradle cache and verified, patched libsignal Maven artifacts: `./gradlew --offline -PlanNativeMavenDir=/absolute/local/maven :app:assemblePlayProdDebug`. The native library's endpoints, CA and gRPC compatibility must be verified independently. The Java/Kotlin HTTP policy does not intercept native Rust, RingRTC, Android platform services, or every third-party SDK. Block WAN egress and public DNS at the LAN firewall and test actual traffic before accepting a release. No claim of complete isolation follows from the static guard.
+
+Keep private deployment configuration and existing CA/crypto parameters; never replace them with public upstream values. Test on two separate registered devices without WAN: text, receipts, prekeys, calls, attachments, groups, stories, background notifications and reconnect. Verify zero external connection attempts and no external DNS forwarding. Do not disable identity or certificate checks to pass a test.

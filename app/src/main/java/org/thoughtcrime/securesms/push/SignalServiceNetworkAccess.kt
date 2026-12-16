@@ -14,6 +14,8 @@ import org.signal.network.config.SignalStorageUrl
 import org.signal.network.config.SignalSvr2Url
 import org.signal.network.config.TrustStore
 import org.thoughtcrime.securesms.BuildConfig
+import org.thoughtcrime.securesms.net.LanDns
+import org.thoughtcrime.securesms.net.LanOriginInterceptor
 import org.thoughtcrime.securesms.net.DeprecatedClientPreventionInterceptor
 import org.thoughtcrime.securesms.net.DeviceTransferBlockingInterceptor
 import org.thoughtcrime.securesms.net.RemoteDeprecationDetectorInterceptor
@@ -36,13 +38,14 @@ class SignalServiceNetworkAccess(context: Context) {
 
     /** Only the device/admin's trusted LAN resolver may resolve myapp.com service hosts. */
     @JvmField
-    val DNS: Dns = Dns.SYSTEM
+    val DNS: Dns = LanDns()
   }
 
   private val endpoints: LocalServerConfig = LocalServerConfig.load(context)
   private val lanTrust: TrustStore = LocalServerTrustStore(context)
 
   private val networkInterceptors: List<Interceptor> = listOf(
+    LanOriginInterceptor.forConfig(endpoints),
     StandardUserAgentInterceptor(),
     StorageServiceSizeLoggingInterceptor(),
     RemoteDeprecationDetectorInterceptor(this::getConfiguration),

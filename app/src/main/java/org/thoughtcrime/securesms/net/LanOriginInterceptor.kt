@@ -1,24 +1,34 @@
 package org.thoughtcrime.securesms.net
 
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
 import okhttp3.Response
 import org.thoughtcrime.securesms.registration.local.LocalServerConfig
+import java.io.IOException
 
-/**
- * Compatibility shim. The app-level LAN origin allowlist is intentionally disabled.
- * HTTPS destination policy is left to the configured service clients and the network.
- */
-class LanOriginInterceptor(
-  @Suppress("UNUSED_PARAMETER") configuredUrls: Collection<String>
-) : Interceptor {
+/** Reject non-configured HTTPS origins before any network exchange. */
+class LanOriginInterceptor(configuredUrls: Collection<String>) : Interceptor {
+  private val origins = configuredUrls.mapNotNull { it.toHttpUrlOrNull()?.let(::origin) }.toSet()
 
-  fun allows(@Suppress("UNUSED_PARAMETER") url: String): Boolean = true
+  private fun origin(url: HttpUrl): Pair<String, Int>? =
+    if (url.isHttps && url.encodedUsername.isEmpty() && url.encodedPassword.isEmpty() &&
+      LanDns.isLanHostname(url.host)
+    ) url.host to url.port else null
 
-  override fun intercept(chain: Interceptor.Chain): Response = chain.proceed(chain.request())
+  fun allows(url: String): Boolean =
+    url.toHttpUrlOrNull()?.let(::origin)?.let { it in origins } == true
+
+  override fun intercept(chain: Interceptor.Chain): Response {
+    if (!allows(chain.request().url.toString())) {
+      throw IOException("Request blocked by LAN-only origin policy")
+    }
+    return chain.proceed(chain.request())
+  }
 
   companion object {
     @JvmStatic
-    fun forConfig(@Suppress("UNUSED_PARAMETER") config: LocalServerConfig): LanOriginInterceptor =
-      LanOriginInterceptor(emptyList())
+    fun forConfig(config: LocalServerConfig): LanOriginInterceptor =
+      LanOriginInterceptor(config.serviceUrls)
   }
 }

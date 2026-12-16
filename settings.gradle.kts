@@ -41,7 +41,8 @@ dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     // An explicitly selected LAN AAR must never silently resolve to the public artifact.
-    val lanNativeMavenDir = providers.gradleProperty("lanNativeMavenDir").orNull
+    val lanNativeMavenDir = providers.gradleProperty("lanNativeMavenDir").orNull ?: localProps.getProperty("lanNativeMavenDir")
+    require(!lanNativeMavenDir.isNullOrBlank()) { "Set lanNativeMavenDir to the verified offline LAN native Maven repository" }
     if (!lanNativeMavenDir.isNullOrBlank()) {
       val localNativeRepo = rootDir.resolve(lanNativeMavenDir)
       require(localNativeRepo.isDirectory) { "LAN native Maven repository does not exist: $localNativeRepo" }
@@ -50,6 +51,7 @@ dependencyResolutionManagement {
           maven {
             name = "LanNativeArtifacts"
             url = uri(localNativeRepo)
+            metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }
           }
         }
         filter { includeModule("org.signal", "libsignal-android") }
@@ -95,17 +97,7 @@ dependencyResolutionManagement {
   }
 }
 
-// To build libsignal from source, set the libsignalClientPath property in gradle.properties.
-val libsignalClientPath = if (extra.has("libsignalClientPath")) extra.get("libsignalClientPath") else null
-if (libsignalClientPath is String) {
-  includeBuild(rootDir.resolve(libsignalClientPath + "/java")) {
-    name = "libsignal-client"
-    dependencySubstitution {
-      substitute(module("org.signal:libsignal-client")).using(project(":client"))
-      substitute(module("org.signal:libsignal-android")).using(project(":android"))
-    }
-  }
-}
+check(!extra.has("libsignalClientPath")) { "Use the verified LAN AAR, not an unverified composite native build" }
 
 // Main app
 include(":app")
@@ -168,22 +160,3 @@ include(":microbenchmark")
 project(":app").name = "Signal-Android"
 
 rootProject.name = "Signal"
-
-// BEGIN LOCAL SIGNAL LAN NATIVE REPOSITORY
-// Local deployment only. Use the verified AAR, never the upstream native artifact.
-check(!extra.has("libsignalClientPath")) { "Remove libsignalClientPath override for the LAN AAR" }
-dependencyResolutionManagement {
-  repositories {
-    exclusiveContent {
-      forRepository {
-        maven {
-          name = "SignalVerifiedLanNative"
-          url = uri("file:///home/phantom/AndroidProject/Signal/Server/signal-server/.local-workspace/reports/native-x86-lan-1795849506464867710/maven")
-          metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() }
-        }
-      }
-      filter { includeModule("org.signal", "libsignal-android") }
-    }
-  }
-}
-// END LOCAL SIGNAL LAN NATIVE REPOSITORY
