@@ -72,7 +72,7 @@ import org.thoughtcrime.securesms.stories.StoryTextPostModel
 import org.thoughtcrime.securesms.stories.StoryViewerArgs
 import org.thoughtcrime.securesms.stories.settings.StorySettingsActivity
 import org.thoughtcrime.securesms.stories.viewer.StoryViewerActivity
-import java.text.SimpleDateFormat
+import org.thoughtcrime.securesms.util.DisplayCalendar
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -467,8 +467,8 @@ private fun computeDateIndicator(stories: List<ArchivedStoryItem?>, index: Int):
 
 private fun formatDateIndicator(timestamp: Long): Pair<String, String> {
   val date = Date(timestamp)
-  val day = SimpleDateFormat("d", Locale.getDefault()).format(date)
-  val month = SimpleDateFormat("MMM", Locale.getDefault()).format(date)
+  val day = DisplayCalendar.formatter("d", Locale.getDefault()).format(date)
+  val month = DisplayCalendar.formatter("MMM", Locale.getDefault()).format(date)
   return day to month
 }
 

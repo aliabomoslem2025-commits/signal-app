@@ -15,7 +15,7 @@ import org.thoughtcrime.securesms.database.MediaTable;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.util.CalendarDateOnly;
 
-import java.text.SimpleDateFormat;
+import org.thoughtcrime.securesms.util.DisplayCalendar;
 import java.util.Calendar;
 import java.util.LinkedList;
 import java.util.List;
@@ -161,7 +161,7 @@ public final class GroupedThreadMediaLoader extends AsyncTaskLoader<GroupedThrea
           calendar.set(Calendar.YEAR, year);
           calendar.set(Calendar.MONTH, month);
 
-          return new SimpleDateFormat("MMMM, yyyy", Locale.getDefault()).format(calendar.getTime());
+          return DisplayCalendar.formatter("MMMM, yyyy", Locale.getDefault()).format(calendar.getTime());
       }
     }
   }

@@ -22,7 +22,7 @@ import org.thoughtcrime.securesms.mms.ImageSlide
 import org.thoughtcrime.securesms.mms.Slide
 import org.thoughtcrime.securesms.util.visible
 import java.text.DateFormat
-import java.text.SimpleDateFormat
+import org.thoughtcrime.securesms.util.DisplayCalendar
 import java.util.Locale
 
 class StoryLinkPreviewView @JvmOverloads constructor(
@@ -192,7 +192,7 @@ class StoryLinkPreviewView @JvmOverloads constructor(
   }
 
   private fun formatDate(date: Long): String? {
-    val dateFormat: DateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
+    val dateFormat: DateFormat = DisplayCalendar.formatter("MMM dd, yyyy", Locale.getDefault())
     return dateFormat.format(date)
   }
 }

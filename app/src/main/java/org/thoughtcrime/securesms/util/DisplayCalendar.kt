@@ -98,6 +98,7 @@ internal object DisplayCalendar {
     }.format(date)
   }
 
+  @JvmStatic
   fun formatter(pattern: String, locale: Locale): SimpleDateFormat =
     object : SimpleDateFormat(pattern, locale) {
       override fun format(date: Date, toAppendTo: StringBuffer, pos: FieldPosition): StringBuffer =

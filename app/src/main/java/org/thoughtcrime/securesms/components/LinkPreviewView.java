@@ -38,7 +38,7 @@ import org.signal.core.util.Util;
 import org.signal.core.ui.util.ViewUtil;
 
 import java.text.DateFormat;
-import java.text.SimpleDateFormat;
+import org.thoughtcrime.securesms.util.DisplayCalendar;
 import java.util.Locale;
 
 import okhttp3.HttpUrl;
@@ -471,7 +471,7 @@ public class LinkPreviewView extends FrameLayout {
   }
 
   private static String formatDate(long date) {
-    DateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+    DateFormat dateFormat = DisplayCalendar.formatter("MMM dd, yyyy", Locale.getDefault());
     return dateFormat.format(date);
   }
 
