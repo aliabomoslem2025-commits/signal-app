@@ -133,14 +133,14 @@ object CallingAssets {
         return response.body.bytes()
       }
     } catch (e: IOException) {
-      Log.e(TAG, "Exception while downloading calling asset from $url", e)
+      Log.e(TAG, "Exception while downloading calling asset at $path", e)
       return null
     }
   }
 
   private fun verify(content: ByteArray, entry: ManifestEntry): Boolean {
     if (content.size != entry.size) {
-      Log.w(TAG, "Unexpected size for calling asset ${entry.name}: expected=${entry.name},actual=${content.size}")
+      Log.w(TAG, "Unexpected size for calling asset ${entry.name}: expected=${entry.size},actual=${content.size}")
       return false
     }
     val hash = MessageDigest.getInstance("SHA-512").digest(content)
