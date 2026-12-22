@@ -26,6 +26,7 @@ import org.thoughtcrime.securesms.jobs.MessageFetchJob
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.registration.local.LocalServerConfig
 import java.io.IOException
+import java.net.Proxy
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLContext
@@ -143,8 +144,9 @@ class NtfyPushService : SafeForegroundService() {
     val base = LocalServerConfig.load(this).ntfyBaseUrl
     val since = resumeFrom?.let { "?since=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "?since=all"
     val url = URL("$base/$topic/sse$since")
-    val conn = (url.openConnection() as HttpsURLConnection).apply {
+    val conn = (url.openConnection(Proxy.NO_PROXY) as HttpsURLConnection).apply {
       configureTrust(this)
+      instanceFollowRedirects = false
       requestMethod = "GET"
       connectTimeout = 10_000
       readTimeout = 60_000
