@@ -11,6 +11,7 @@ import org.signal.registration.LanPasswordInvalidException
 import org.signal.registration.LocalAuthCodeBus
 import org.thoughtcrime.securesms.push.LocalServerTrustStore
 import java.net.HttpURLConnection
+import java.net.Proxy
 import java.net.URL
 import java.nio.charset.StandardCharsets
 import java.security.KeyStore
@@ -125,7 +126,7 @@ class LocalDeviceAuthClient(context: Context) {
   private fun post(path: String, body: JSONObject): JSONObject {
     val url = URL(config.localAuthApiUrl + path)
     require(url.protocol.equals("https", true)) { "Local authentication must use HTTPS" }
-    val connection = (url.openConnection() as HttpsURLConnection).apply {
+    val connection = (url.openConnection(Proxy.NO_PROXY) as HttpsURLConnection).apply {
       // Java's platform hostname verification stays enabled; only the explicit
       // bundled LAN CA is trusted. Do not disable certificate validation.
       val trustStore = LocalServerTrustStore(app)
