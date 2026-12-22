@@ -5,8 +5,13 @@ import org.json.JSONObject
 import java.net.URI
 
 /**
- * LAN release configuration. Edit app/src/main/assets/server-config.json
- * before compiling. No runtime fall back to production Signal endpoints.
+ * LAN release configuration. Service URLs must remain stable myapp.com DNS
+ * names, never numeric server IPs. The dashboard-managed LAN DNS records route
+ * these names to the currently configured service address, so changing the
+ * server IP does not require rebuilding or redistributing the APK.
+ *
+ * The service host map and private CA are release configuration; do not put
+ * the host's current IPv4 address into server-config.json.
  */
 class LocalServerConfig private constructor(
   val signalApiUrl: String,
@@ -52,7 +57,7 @@ class LocalServerConfig private constructor(
         }
         val host = uri.host.lowercase(java.util.Locale.ROOT).trimEnd('.')
         require(host == "myapp.com" || host.endsWith(".myapp.com")) {
-          "Service endpoint $name must use myapp.com or its subdomains"
+          "Service endpoint $name must use dashboard-managed myapp.com DNS, not a server IP"
         }
         return rawEndpoint
       }
